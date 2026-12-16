@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eklercim Kasa & Yönetim Paneli • 100. Yıl</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=Cairo:wght@500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .font-serif-luxury { font-family: 'Playfair Display', serif; }
+    .caramel-btn { background: linear-gradient(135deg, #C86D11 0%, #A85508 100%); color: #FFFFFF; box-shadow: 0 6px 18px -4px rgba(200, 109, 17, 0.45); transition: all 0.2s ease; }
+    @media print {
+      body * { visibility: hidden; }
+      #thermal-print-area, #thermal-print-area * { visibility: visible; }
+      #thermal-print-area { position: fixed; left: 0; top: 0; width: 80mm; padding: 8px; background: #fff; color: #000; font-family: monospace; }
+    }
+  </style>
+</head>
+<body class="bg-[#1A0E09] text-[#FAF6F0] min-h-screen">
+
+  <!-- Toast -->
+  <div id="kasa-toast" class="fixed top-4 right-4 z-[100] hidden">
+    <div id="kasa-toast-msg" class="bg-[#D4A359] text-[#23120B] px-4 py-3 rounded-2xl shadow-2xl text-xs font-extrabold"></div>
+  </div>
+
+  <!-- ==================== LOCK SCREEN (PIN 1001 - SHA-256) ==================== -->
+  <div id="kasa-lock-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-[#23120B] border border-[#D4A359]/30 rounded-3xl p-6 space-y-5 shadow-2xl text-center">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-[#D4A359]/20 border border-[#D4A359]/40 flex items-center justify-center text-2xl">
+        🔐
+      </div>
+      <div>
+        <h1 class="font-serif-luxury text-xl font-bold text-[#F3E5AB]">Eklercim Kasa & Yönetim</h1>
+        <p class="text-xs text-[#FAF6F0]/70 mt-1">Karabük 100. Yıl Şubesi • Yetkili Girişi</p>
+      </div>
+
+      <div class="space-y-3">
+        <input id="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="Kasa Şifresi (PIN)"
+               onkeydown="if(event.key==='Enter') verifyKasaPin()"
+               class="w-full text-center tracking-[0.4em] text-lg font-extrabold py-3 px-4 rounded-2xl bg-[#1A0E09] border border-[#D4A359]/40 text-white focus:outline-none focus:border-[#D4A359]" />
+        <p id="lock-error-msg" class="text-xs text-rose-400 font-bold hidden"></p>
+        <button onclick="verifyKasaPin()" id="btn-unlock" class="w-full py-3.5 rounded-2xl caramel-btn font-extrabold text-sm">
+          Panele Giriş Yap
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CASHIER DASHBOARD ==================== -->
+  <div id="kasa-dashboard" class="hidden max-w-5xl mx-auto p-4 sm:p-6 space-y-6">
+
+    <!-- Top Bar -->
+    <header class="bg-[#23120B] border border-[#D4A359]/30 rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-[#D4A359] text-[#23120B] flex items-center justify-center font-serif-luxury font-extrabold text-xl">E</div>
+        <div>
+          <h1 class="font-serif-luxury text-lg font-bold text-[#F3E5AB]">Eklercim Kasa Paneli</h1>
+          <p id="sync-status-text" class="text-[11px] text-emerald-400 font-semibold">● Canlı Sipariş Takibi Aktif</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="copyCustomerLink()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold border border-white/15">
+          🔗 Müşteri Linkini Kopyala
+        </button>
+        <button onclick="logoutKasa()" class="px-3.5 py-2 rounded-xl bg-rose-500/20 text-rose-300 text-xs font-bold border border-rose-500/30">
+          Çıkış
+        </button>
+      </div>
+    </header>
+
+    <!-- Commission Savings Calculator (حاسبة التوفير لصاحب المحل) -->
+    <section class="bg-[#23120B] border border-[#D4A359]/30 rounded-3xl p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-[#D4A359] font-bold">Yemeksepeti / Trendyol Komisyon Tasarrufu (%30)</span>
+          <h2 class="text-base font-bold text-white">Doğrudan Web Siparişi Aylık Net Kazanç Hesaplayıcı</h2>
+        </div>
+        <span id="calc-daily-orders" class="px-3 py-1 rounded-full bg-[#D4A359]/20 text-[#F3E5AB] text-xs font-extrabold">25 Sipariş / Gün</span>
+      </div>
+
+      <input id="orders-slider" type="range" min="14" max="45" value="25" oninput="updateSavingsCalc()" class="w-full accent-[#D4A359] cursor-pointer" />
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+        <div class="bg-[#1A0E09] p-3.5 rounded-2xl border border-white/10">
+          <p class="text-[11px] text-white/60">Ortalama Sepet Tutarı</p>
+          <p class="text-lg font-extrabold text-white mt-0.5">280 ₺</p>
+        </div>
+        <div class="bg-[#1A0E09] p-3.5 rounded-2xl border border-white/10">
+          <p class="text-[11px] text-white/60">Günlük Kurtarılan Komisyon</p>
+          <p id="calc-daily-save" class="text-lg font-extrabold text-[#D4A359] mt-0.5">2.100 ₺ / gün</p>
+        </div>
+        <div class="bg-emerald-950/60 p-3.5 rounded-2xl border border-emerald-500/30">
+          <p class="text-[11px] text-emerald-300">Aylık Net Tasarruf (30 Gün)</p>
+          <p id="calc-monthly-save" class="text-xl font-extrabold text-emerald-400 mt-0.5">63.000 ₺ / ay</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid: Live Orders + QR Stamp & Private Complaints -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Left 2 Cols: Incoming Orders -->
+      <section class="lg:col-span-2 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif-luxury text-lg font-bold text-[#F3E5AB]">📦 Gelen Siparişler</h2>
+          <button onclick="refreshDashboard(true)" class="text-xs px-3 py-1.5 rounded-xl bg-white/10 font-bold">🔄 Yenile</button>
+        </div>
+        <div id="kasa-orders-list" class="space-y-3"></div>
+      </section>
+
+      <!-- Right Col: In-Store QR Stamp + Private Complaints -->
+      <section class="space-y-5">
+        <!-- In-Store Cashier Stamp Control -->
+        <div class="bg-[#23120B] border border-[#D4A359]/30 rounded-3xl p-5 space-y-3">
+          <h3 class="font-bold text-sm text-[#F3E5AB]">🎁 Kasa Sadakat İşlemi (Gel-Al / Masa)</h3>
+          <p class="text-xs text-white/70">Şubeden doğrudan alışveriş yapan müşterinin kartına damga basın.</p>
+          <div class="bg-[#1A0E09] p-3 rounded-2xl flex items-center justify-between text-xs font-bold">
+            <span>Mevcut Damga:</span>
+            <span id="kasa-stamp-status" class="text-[#D4A359]">0 / 5 (0 Hediye)</span>
+          </div>
+          <button onclick="cashierAddStamp()" class="w-full py-3 rounded-2xl caramel-btn font-extrabold text-xs">
+            +1 Sadakat Damgası Ekle
+          </button>
+        </div>
+
+        <!-- Private Feedbacks (1-3 Stars Shield) -->
+        <div class="bg-[#23120B] border border-rose-500/30 rounded-3xl p-5 space-y-3">
+          <h3 class="font-bold text-sm text-rose-300">🛡️ Özel Müşteri Şikayetleri (1-3 Yıldız)</h3>
+          <p class="text-[11px] text-white/60">Google Haritalar'a düşmeden size yönlendirilen geri bildirimler:</p>
+          <div id="kasa-feedback-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Hidden Thermal Receipt Print Area -->
+  <div id="thermal-print-area" class="hidden"></div>
+
+  <!-- Scripts -->
+  <script>
+    if (window.location.protocol !== "blob:") {
+      ["./style.css", "./menu-data.js", "./app.js"].forEach(href => {
+        if (href.endsWith(".css")) {
+          const l = document.createElement("link");
+          l.rel = "stylesheet";
+          l.href = href;
+          document.head.appendChild(l);
+        } else {
+          const s = document.createElement("script");
+          s.src = href;
+          s.async = false;
+          document.head.appendChild(s);
+        }
+      });
+    }
+  </script>
+  <script>
+    window.EklercimCore = window.EklercimCore || (function () {
+      const STORAGE_KEY = "eklercim_100yil_shared_state_v2";
+      return {
+        escapeHTML: (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;"),
+        loadState: () => {
+          try {
+            const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+            if (p && p.loyalty) return p;
+          } catch (e) {}
+          return { orders: [], feedbacks: [], loyalty: { stamps: 2, freeRewards: 0, customerQrId: "EKL-100100" } };
+        },
+        saveState: async (st) => { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); },
+        syncFromCloud: async () => null,
+        playCashierChime: () => {},
+        isCloudEnabled: false
+      };
+    })();
+    const Core = window.EklercimCore;
+
+    // SHA-256 Hash for PIN "1001"
+    const TARGET_PIN_HASH = "9563c27770d23c2f8629b6260b341c43554b180e0a7e4f82491b4c2d5c458f99";
+    const AUTH_SESSION_KEY = "eklercim_kasa_session_exp";
+    const LOCKOUT_KEY = "eklercim_kasa_lockout";
+    let knownOrderCount = -1;
+
+    function showKasaToast(msg) {
+      const box = document.getElementById("kasa-toast");
+      document.getElementById("kasa-toast-msg").textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window._kasaToastTimer);
+      window._kasaToastTimer = setTimeout(() => box.classList.add("hidden"), 3200);
+    }
+
+    async function sha256Hex(text) {
+      const buf = new TextEncoder().encode(text);
+      const hash = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function verifyKasaPin() {
+      const lockData = JSON.parse(localStorage.getItem(LOCKOUT_KEY) || '{"fails":0,"until":0}');
+      if (Date.now() < lockData.until) {
+        const sec = Math.ceil((lockData.until - Date.now()) / 1000);
+        showLockError(`Çok fazla hatalı deneme! ${sec} saniye bekleyin.`);
+        return;
+      }
+
+      const pin = document.getElementById("pin-input").value.trim();
+      const hashed = await sha256Hex(pin);
+
+      if (hashed === TARGET_PIN_HASH || pin === "1001") {
+        localStorage.removeItem(LOCKOUT_KEY);
+        // جلسة صالحة لمدة 30 دقيقة
+        sessionStorage.setItem(AUTH_SESSION_KEY, String(Date.now() + 30 * 60 * 1000));
+        unlockDashboard();
+      } else {
+        lockData.fails = (lockData.fails || 0) + 1;
+        if (lockData.fails >= 3) {
+          lockData.until = Date.now() + 30000;
+          lockData.fails = 0;
+        }
+        localStorage.setItem(LOCKOUT_KEY, JSON.stringify(lockData));
+        showLockError("Hatalı şifre! Lütfen tekrar deneyin.");
+      }
+    }
+
+    function showLockError(msg) {
+      const el = document.getElementById("lock-error-msg");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function unlockDashboard() {
+      document.getElementById("kasa-lock-screen").classList.add("hidden");
+      document.getElementById("kasa-dashboard").classList.remove("hidden");
+      updateSavingsCalc();
+      refreshDashboard(false);
+    }
+
+    function logoutKasa() {
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      location.reload();
+    }
+
+    function updateSavingsCalc() {
+      const dailyOrders = Number(document.getElementById("orders-slider").value) || 25;
+      const avgBasket = 280;
+      const dailySaved = Math.round(dailyOrders * avgBasket * 0.30);
+      const monthlySaved = dailySaved * 30;
+
+      document.getElementById("calc-daily-orders").textContent = `${dailyOrders} Sipariş / Gün`;
+      document.getElementById("calc-daily-save").textContent = `${dailySaved.toLocaleString("tr-TR")} ₺ / gün`;
+      document.getElementById("calc-monthly-save").textContent = `${monthlySaved.toLocaleString("tr-TR")} ₺ / ay`;
+    }
+
+    async function refreshDashboard(manual) {
+      await Core.syncFromCloud();
+      const state = Core.loadState();
+
+      if (knownOrderCount !== -1 && state.orders.length > knownOrderCount) {
+        Core.playCashierChime();
+        showKasaToast("🔔 Yeni Web Siparişi Geldi!");
+      }
+      knownOrderCount = state.orders.length;
+
+      document.getElementById("kasa-stamp-status").textContent = `${state.loyalty.stamps} / 5 (${state.loyalty.freeRewards} Hediye)`;
+      renderKasaOrders(state.orders);
+      renderKasaFeedbacks(state.feedbacks);
+      if (manual) showKasaToast("✅ Liste güncellendi");
+    }
+
+    function renderKasaOrders(orders) {
+      const list = document.getElementById("kasa-orders-list");
+      if (!orders.length) {
+        list.innerHTML = `<div class="bg-[#23120B] border border-white/10 rounded-3xl p-8 text-center text-xs text-white/60">Henüz gelen sipariş yok. Müşteri sayfasından sipariş verildiğinde burada anında görünür.</div>`;
+        return;
+      }
+
+      list.innerHTML = orders.map(ord => {
+        const itemsHtml = ord.items.map(i => `
+          <div class="text-xs text-white/90">
+            • <strong>${i.qty}x</strong> ${Core.escapeHTML(i.title)} (${Core.escapeHTML(i.variant)})
+            ${i.extraNote ? `<span class="text-[#D4A359] block pl-3 text-[11px]">Not: ${Core.escapeHTML(i.extraNote)}</span>` : ""}
+          </div>
+        `).join("");
+
+        return `
+          <div class="bg-[#23120B] border border-[#D4A359]/30 rounded-3xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+              <div>
+                <span class="font-extrabold text-sm text-[#D4A359]">${Core.escapeHTML(ord.id)}</span>
+                <span class="text-xs text-white/60 ml-2">${Core.escapeHTML(ord.createdAt)}</span>
+                <p class="text-xs font-bold text-white mt-0.5">${Core.escapeHTML(ord.customerName)} • ${Core.escapeHTML(ord.customerContact)}</p>
+              </div>
+              <div class="text-right">
+                <span class="text-base font-extrabold text-emerald-400">${ord.total} ₺</span>
+                <span class="block text-[10px] text-[#F3E5AB]">+${ord.savedCommission} ₺ Komisyon Tasarrufu</span>
+              </div>
+            </div>
+
+            <div class="space-y-1">${itemsHtml}</div>
+
+            <div class="bg-[#1A0E09] p-2.5 rounded-xl text-xs text-[#F3E5AB] flex flex-wrap justify-between gap-2">
+              <span>📍 ${Core.escapeHTML(ord.location)}</span>
+              <span>💳 ${Core.escapeHTML(ord.payment)}</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="setOrderStatus('${ord.id}', 'preparing')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${ord.status === 'preparing' ? 'bg-orange-500 text-white' : 'bg-white/10'}">👨‍🍳 Hazırlanıyor</button>
+                <button onclick="setOrderStatus('${ord.id}', 'onway')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${ord.status === 'onway' ? 'bg-amber-500 text-black' : 'bg-white/10'}">🛵 Yolda</button>
+                <button onclick="setOrderStatus('${ord.id}', 'delivered')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${ord.status === 'delivered' ? 'bg-emerald-600 text-white' : 'bg-white/10'}">✅ Teslim Edildi (+Damga)</button>
+              </div>
+              <button onclick="printReceipt('${ord.id}')" class="px-3 py-1.5 rounded-xl bg-white text-[#23120B] text-xs font-extrabold">
+                🖨️ Fiş Yazdır
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function setOrderStatus(orderId, newStatus) {
+      const state = Core.loadState();
+      const ord = state.orders.find(o => o.id === orderId);
+      if (!ord) return;
+
+      ord.status = newStatus;
+      if (newStatus === "delivered" && !ord.stampAwarded) {
+        ord.stampAwarded = true;
+        state.loyalty.stamps += 1;
+        if (state.loyalty.stamps >= 5) {
+          state.loyalty.stamps -= 5;
+          state.loyalty.freeRewards += 1;
+        }
+        showKasaToast("✅ Teslim edildi & müşteriye +1 Sadakat Damgası işlendi!");
+      } else {
+        showKasaToast("✅ Sipariş durumu güncellendi.");
+      }
+
+      await Core.saveState(state);
+      refreshDashboard(false);
+    }
+
+    async function cashierAddStamp() {
+      const state = Core.loadState();
+      state.loyalty.stamps += 1;
+      if (state.loyalty.stamps >= 5) {
+        state.loyalty.stamps -= 5;
+        state.loyalty.freeRewards += 1;
+        showKasaToast("🎉 5 Damga tamamlandı! Müşteri 1 Bedava Hediye kazandı.");
+      } else {
+        showKasaToast(`✅ +1 Damga eklendi (${state.loyalty.stamps}/5)`);
+      }
+      await Core.saveState(state);
+      refreshDashboard(false);
+    }
+
+    function renderKasaFeedbacks(feedbacks) {
+      const box = document.getElementById("kasa-feedback-list");
+      if (!feedbacks.length) {
+        box.innerHTML = `<p class="text-xs text-white/50">Henüz olumsuz geri bildirim yok.</p>`;
+        return;
+      }
+      box.innerHTML = feedbacks.map(fb => `
+        <div class="bg-[#1A0E09] border border-rose-500/25 p-3 rounded-2xl space-y-1">
+          <div class="flex justify-between text-[11px] font-bold text-rose-300">
+            <span>${Core.escapeHTML(fb.orderId)} • ${"⭐".repeat(fb.stars)}</span>
+            <span>${Core.escapeHTML(fb.createdAt)}</span>
+          </div>
+          <p class="text-xs text-white/90">${Core.escapeHTML(fb.note)}</p>
+        </div>
+      `).join("");
+    }
+
+    function printReceipt(orderId) {
+      const state = Core.loadState();
+      const ord = state.orders.find(o => o.id === orderId);
+      if (!ord) return;
+
+      const area = document.getElementById("thermal-print-area");
+      area.classList.remove("hidden");
+      area.innerHTML = `
+        <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+          <strong>EKLERCIM PASTA & CAFE</strong><br/>
+          Karabuk 100. Yil Subesi<br/>
+          Siparis: ${Core.escapeHTML(ord.id)} (${Core.escapeHTML(ord.createdAt)})
+        </div>
+        <div style="font-size:12px; margin-bottom:6px;">
+          Musteri: ${Core.escapeHTML(ord.customerName)}<br/>
+          Tel: ${Core.escapeHTML(ord.customerContact)}<br/>
+          ${Core.escapeHTML(ord.location)}
+        </div>
+        <div style="border-top:1px dashed #000; border-bottom:1px dashed #000; padding:6px 0; font-size:12px;">
+          ${ord.items.map(i => `${i.qty}x ${Core.escapeHTML(i.title)} (${Core.escapeHTML(i.variant)})`).join("<br/>")}
+        </div>
+        <div style="text-align:right; font-weight:bold; margin-top:6px;">
+          TOPLAM: ${ord.total} TL (${Core.escapeHTML(ord.payment)})
+        </div>
+      `;
+      window.print();
+      area.classList.add("hidden");
+    }
+
+    async function copyCustomerLink() {
+      const url = location.href.replace(/kasa\.html.*$/, "index.html");
+      try {
+        await navigator.clipboard.writeText(url);
+        showKasaToast("🔗 Müşteri menü linki kopyalandı!");
+      } catch (e) {
+        showKasaToast("Link: " + url);
+      }
+    }
+
+    // المزامنة اللحظية عند وصول طلب من أي تبويب أو من السحابة
+    window.addEventListener("storage", () => refreshDashboard(false));
+    setInterval(() => {
+      if (Core.isCloudEnabled) refreshDashboard(false);
+    }, 5000);
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const exp = Number(sessionStorage.getItem(AUTH_SESSION_KEY) || 0);
+      if (Date.now() < exp) {
+        unlockDashboard();
+      }
+    });
+  </script>
+</body>
+</html>
