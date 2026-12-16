@@ -1,0 +1,136 @@
+/* =========================================================
+Eklercim Pasta & Cafe - Karabük 100. Yıl
+Luxury Patisserie Design System (style.css)
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=Cairo:wght@500;600;700;800&display=swap');
+
+:root {
+--cocoa-dark: #23120B;
+--cocoa-mid: #381E13;
+--cream-bg: #FAF6F0;
+--cream-card: #FFFFFF;
+--caramel: #C86D11;
+--gold-accent: #D4A359;
+--gold-soft: #F3E5AB;
+--text-main: #23120B;
+--text-muted: #78665A;
+}
+
+{
+box-sizing: border-box;
+-webkit-tap-highlight-color: transparent;
+}
+
+body {
+font-family: 'Inter', sans-serif;
+background-color: var(--cream-bg);
+color: var(--text-main);
+margin: 0;
+padding: 0;
+overflow-x: hidden;
+transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body[dir="rtl"] {
+font-family: 'Cairo', 'Inter', sans-serif;
+}
+
+.font-serif-luxury {
+font-family: 'Playfair Display', serif;
+}
+
+body[dir="rtl"] .font-serif-luxury {
+font-family: 'Cairo', sans-serif;
+}
+
+/* Glassmorphism Navigation & Headers */
+.glass-header {
+background: rgba(250, 246, 240, 0.88);
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
+border-bottom: 1px solid rgba(212, 163, 89, 0.22);
+}
+
+.glass-dark {
+background: rgba(35, 18, 11, 0.94);
+backdrop-filter: blur(18px);
+-webkit-backdrop-filter: blur(18px);
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+
+/* Product Card Hover & Depth */
+.pastry-card {
+background: var(--cream-card);
+border: 1px solid rgba(212, 163, 89, 0.18);
+box-shadow: 0 8px 24px -6px rgba(35, 18, 11, 0.06);
+transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.pastry-card:hover {
+transform: translateY(-2px);
+box-shadow: 0 14px 28px -8px rgba(35, 18, 11, 0.12);
+}
+
+/* Golden Luxury Gradient */
+.gold-gradient {
+background: linear-gradient(135deg, #23120B 0%, #3E2114 60%, #57301D 100%);
+}
+
+.caramel-btn {
+background: linear-gradient(135deg, #C86D11 0%, #A85508 100%);
+color: #FFFFFF;
+box-shadow: 0 6px 18px -4px rgba(200, 109, 17, 0.45);
+transition: all 0.2s ease;
+}
+
+.caramel-btn:active {
+transform: scale(0.97);
+}
+
+/* Animations */
+@keyframes pulseSoft {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.04); }
+}
+
+.animate-pulse-soft {
+animation: pulseSoft 2.4s infinite ease-in-out;
+}
+
+@keyframes slideUp {
+from { transform: translateY(100%); opacity: 0; }
+to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-sheet {
+animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Thermal Receipt Print Styles */
+@media print {
+body * {
+visibility: hidden;
+}
+#thermal-print-area, #thermal-print-area * {
+visibility: visible;
+}
+#thermal-print-area {
+position: fixed;
+left: 0;
+top: 0;
+width: 80mm;
+padding: 8px;
+background: #fff;
+color: #000;
+font-family: monospace;
+}
+}
