@@ -54,8 +54,8 @@
       </div>
 
       <div class="flex items-center gap-1.5">
-        <!-- زر قائمة الكوبونات -->
-        <button onclick="openCouponsModal()" class="px-2.5 py-1.5 rounded-xl bg-[#D4A359]/20 border border-[#D4A359]/40 text-[#23120B] text-xs font-bold flex items-center gap-1 active:scale-95 transition">
+        <!-- زر قائمة الكوبونات (يظهر فقط عند فتح حساب) -->
+        <button id="hdr-coupons-wrapper" onclick="openCouponsModal()" class="hidden px-2.5 py-1.5 rounded-xl bg-[#D4A359]/20 border border-[#D4A359]/40 text-[#23120B] text-xs font-bold flex items-center gap-1 active:scale-95 transition">
           <span>🎟️</span>
           <span id="hdr-coupons-btn">Kuponlarım</span>
         </button>
@@ -87,6 +87,9 @@
           <p id="promo-sub" class="text-xs text-[#FAF6F0]/80">
             100. Yıl içi hızlı teslimat • 5 Al 1 Bedava QR Sadakat Kartı
           </p>
+          <button id="promo-join-btn" onclick="switchTab('account')" class="hidden mt-1 px-3.5 py-1.5 rounded-xl bg-[#D4A359] text-[#23120B] text-xs font-extrabold shadow">
+            👤 Hesap Aç & Avantajları Aktifleştir
+          </button>
         </div>
         <div class="absolute -right-6 -bottom-6 text-8xl opacity-15 select-none">🥐</div>
       </div>
@@ -100,13 +103,26 @@
 
     <!-- ==================== TAB 2: LOYALTY QR ==================== -->
     <section id="view-loyalty" class="hidden space-y-4">
-      <div class="gold-gradient rounded-3xl p-6 text-[#FAF6F0] shadow-xl space-y-5">
+      <!-- بوابة قفل الولاء للزوار بدون حساب -->
+      <div id="loyalty-guest-gate" class="pastry-card rounded-3xl p-6 text-center space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-[#D4A359]/20 flex items-center justify-center text-3xl">🔒</div>
+        <h2 id="loy-gate-title" class="font-serif-luxury text-xl font-bold text-[#23120B]">5 Al, 6.'sı Bizden Kampanyası</h2>
+        <p id="loy-gate-desc" class="text-xs text-[#78665A] leading-relaxed">
+          Kuponlardan, %15 indirimden ve <strong>5 Al 6.'sı Bizden (250 ₺'ye kadar 1 ürün hediye)</strong> fırsatından yararlanmak için ücretsiz profil oluşturun. Hesap açmadan da doğrudan sipariş verebilirsiniz.
+        </p>
+        <button onclick="switchTab('account')" id="loy-gate-btn" class="w-full py-3 rounded-2xl caramel-btn font-extrabold text-sm">
+          👤 Hemen Hesap Aç / Profil Oluştur
+        </button>
+      </div>
+
+      <!-- بطاقة الولاء للأعضاء المسجلين فقط -->
+      <div id="loyalty-member-card" class="hidden gold-gradient rounded-3xl p-6 text-[#FAF6F0] shadow-xl space-y-5">
         <div class="flex items-start justify-between gap-3">
           <div>
             <span class="text-[11px] uppercase tracking-wider text-[#D4A359] font-bold">Eklercim VIP Club</span>
-            <h2 id="loy-title" class="font-serif-luxury text-2xl font-bold mt-0.5">5 Al, 6.'sı Bedava!</h2>
+            <h2 id="loy-title" class="font-serif-luxury text-2xl font-bold mt-0.5">5 Al, 6.'sı Bizden!</h2>
             <p id="loy-desc" class="text-xs text-[#FAF6F0]/80 mt-1 leading-relaxed">
-              Siparişiniz teslim edildiğinde damganız otomatik eklenir. Hediyelerinizi biriktirip dilediğiniz zaman kullanabilirsiniz.
+              Her siparişinizde damganız otomatik eklenir. 5 damgada <strong>250 ₺'ye kadar 1 adet ürün</strong> bizden hediye!
             </p>
           </div>
           <div class="bg-white p-2 rounded-2xl shrink-0 shadow-md">
@@ -114,10 +130,10 @@
           </div>
         </div>
 
-        <!-- 5 Stamps Visual (للعرض فقط - لا يمكن للعميل التعديل يدوياً) -->
+        <!-- 5 Stamps Visual (للعرض فقط - يُضاف تلقائياً عند الطلب) -->
         <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
           <div class="flex justify-between text-xs font-bold mb-3">
-            <span id="loy-progress-label">Damga Durumu (Otomatik)</span>
+            <span id="loy-progress-label">Damga Durumu (Siparişte Otomatik)</span>
             <span id="loy-count-text" class="text-[#F3E5AB]">0 / 5</span>
           </div>
           <div id="stamps-slots" class="grid grid-cols-5 gap-2.5"></div>
@@ -126,7 +142,7 @@
         <!-- Accumulated Rewards Box -->
         <div class="bg-[#D4A359]/20 border border-[#D4A359]/40 rounded-2xl p-4 flex items-center justify-between gap-3">
           <div>
-            <p id="loy-gifts-label" class="text-xs text-[#F3E5AB]">Biriken Bedava Hakkınız</p>
+            <p id="loy-gifts-label" class="text-xs text-[#F3E5AB]">Biriken Bedava Hakkınız (Max 250 ₺ / 1 Ürün)</p>
             <p id="loy-gifts-count" class="text-2xl font-extrabold text-white mt-0.5">0 Bedava</p>
           </div>
           <button onclick="redeemOneGiftToCart()" id="loy-redeem-btn" class="px-4 py-2.5 rounded-xl bg-[#D4A359] text-[#23120B] font-extrabold text-xs shadow-lg disabled:opacity-40 active:scale-95 transition">
@@ -151,20 +167,23 @@
     <!-- ==================== TAB 4: CUSTOMER ACCOUNT ==================== -->
     <section id="view-account" class="hidden space-y-4">
       <div class="pastry-card rounded-3xl p-5 space-y-4">
-        <div>
-          <h2 id="acc-title" class="font-serif-luxury text-xl font-bold text-[#23120B]">Müşteri Hesabım</h2>
-          <p id="acc-sub" class="text-xs text-[#78665A] mt-1">
-            Bilgilerinizi kaydedin, sonraki siparişlerinizde adresiniz otomatik dolsun.
-          </p>
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 id="acc-title" class="font-serif-luxury text-xl font-bold text-[#23120B]">Müşteri Hesabım</h2>
+            <p id="acc-sub" class="text-xs text-[#78665A] mt-1">
+              Hesap açtığınızda Kuponlarım, %15 indirim ve 5 Al 6.'sı Bizden (250 ₺'ye kadar 1 ürün) aktif olur.
+            </p>
+          </div>
+          <span id="acc-status-badge" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold shrink-0">Misafir</span>
         </div>
 
         <div class="space-y-3">
           <div>
-            <label id="acc-name-lbl" class="block text-xs font-bold mb-1">Ad Soyad</label>
+            <label id="acc-name-lbl" class="block text-xs font-bold mb-1">Ad Soyad *</label>
             <input id="acc-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4A359]/40 bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#C86D11]" placeholder="Adınız Soyadınız" />
           </div>
           <div>
-            <label id="acc-contact-lbl" class="block text-xs font-bold mb-1">Telefon veya E-posta (Gmail)</label>
+            <label id="acc-contact-lbl" class="block text-xs font-bold mb-1">Telefon veya E-posta (Gmail) *</label>
             <input id="acc-contact" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4A359]/40 bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#C86D11]" placeholder="05XX XXX XX XX / mail@gmail.com" />
           </div>
           <div>
@@ -172,7 +191,10 @@
             <textarea id="acc-address" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4A359]/40 bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#C86D11]" placeholder="100. Yıl Mah. Sokak, Bina No, Daire..."></textarea>
           </div>
           <button onclick="handleSaveAccount()" id="acc-save-btn" class="w-full py-3 rounded-2xl caramel-btn font-bold text-sm">
-            Bilgilerimi Kaydet
+            Hesabı Aç & Bilgileri Kaydet
+          </button>
+          <button onclick="handleLogoutAccount()" id="acc-logout-btn" class="hidden w-full py-2.5 rounded-2xl border border-rose-300 text-rose-700 font-bold text-xs">
+            Hesaptan Çıkış Yap (Misafir Modu)
           </button>
         </div>
       </div>
@@ -259,35 +281,45 @@
 
         <div>
           <label id="chk-pay-lbl" class="block text-[11px] font-bold mb-1">Ödeme Yöntemi</label>
-          <select id="chk-payment" class="w-full px-3 py-2 rounded-xl border border-[#D4A359]/40 text-xs bg-white">
-            <option value="Nakit" id="opt-pay-cash">Kapıda / Kasada Nakit</option>
-            <option value="Kredi Kartı" id="opt-pay-card">Kapıda / Kasada Kredi Kartı</option>
+          <select id="chk-payment" class="w-full px-3 py-2 rounded-xl border border-[#D4A359]/40 bg-white text-xs font-bold">
+            <option id="opt-pay-cash" value="Kapıda / Kasada Nakit">Kapıda / Kasada Nakit</option>
+            <option id="opt-pay-card" value="Kapıda / Kasada Kredi Kartı">Kapıda / Kasada Kredi Kartı</option>
           </select>
         </div>
       </div>
 
-      <!-- Coupon Code Input -->
-      <div class="bg-white p-3 rounded-2xl border border-[#D4A359]/30 flex gap-2">
+      <!-- Coupon Code Input (للأعضاء فقط) -->
+      <div id="chk-coupon-box" class="hidden bg-white p-3 rounded-2xl border border-[#D4A359]/30 flex gap-2">
         <input id="chk-coupon-input" type="text" placeholder="Kupon Kodu (Örn: OGRENCI20)" class="flex-1 px-3 py-2 rounded-xl border border-[#D4A359]/40 text-xs uppercase font-bold" />
         <button type="button" onclick="applyCouponCode()" id="btn-apply-coupon" class="px-4 py-2 rounded-xl bg-[#23120B] text-[#F3E5AB] text-xs font-extrabold">Uygula</button>
       </div>
 
-      <!-- Use Free Loyalty Gift Toggle -->
+      <!-- تنبيه للزائر غير المسجل داخل السلة -->
+      <div id="chk-guest-notice" class="hidden bg-amber-50 border border-amber-300 p-3 rounded-2xl flex items-center justify-between gap-2">
+        <p id="chk-guest-notice-txt" class="text-[11px] text-amber-900 font-semibold">
+          Misafir olarak indirimsiz sipariş veriyorsunuz. %15 indirim ve 5 Al 6.'sı Bizden için hesap açın.
+        </p>
+        <button type="button" onclick="closeCartModal(); switchTab('account');" class="px-3 py-1.5 rounded-xl bg-[#23120B] text-[#F3E5AB] text-[11px] font-extrabold shrink-0">
+          Hesap Aç
+        </button>
+      </div>
+
+      <!-- Use Free Loyalty Gift Toggle (1 ürün, max 250 ₺) -->
       <div id="use-gift-box" class="hidden bg-[#D4A359]/20 border border-[#D4A359]/50 p-3 rounded-2xl flex items-center justify-between">
         <label for="chk-use-gift" class="text-xs font-bold flex items-center gap-2 cursor-pointer">
           <input id="chk-use-gift" type="checkbox" onchange="renderCartSummary()" class="w-4 h-4 accent-[#C86D11]" />
-          <span id="chk-use-gift-lbl">1 Bedava Ekler/Kahve Hakkımı Kullan</span>
+          <span id="chk-use-gift-lbl">1 Bedava Ürün Hakkımı Kullan (Max 250 ₺)</span>
         </label>
-        <span class="text-xs font-extrabold text-[#C86D11]">-75 ₺</span>
+        <span id="chk-gift-badge-val" class="text-xs font-extrabold text-[#C86D11]">-0 ₺</span>
       </div>
 
       <!-- Summary -->
       <div class="bg-[#23120B] text-[#FAF6F0] p-4 rounded-2xl space-y-1.5 text-xs">
-        <div class="flex justify-between text-white/60">
+        <div id="sum-app-row" class="flex justify-between text-white/60">
           <span id="sum-app-lbl">Yemeksepeti / Uygulama Fiyatı</span>
           <span id="sum-app-val" class="line-through">0 ₺</span>
         </div>
-        <div class="flex justify-between text-[#F3E5AB] font-semibold">
+        <div id="sum-disc-row" class="flex justify-between text-[#F3E5AB] font-semibold">
           <span id="sum-disc-lbl">Doğrudan Sipariş Kazancınız (%15)</span>
           <span id="sum-disc-val">-0 ₺</span>
         </div>
@@ -296,8 +328,8 @@
           <span id="sum-coupon-val">-0 ₺</span>
         </div>
         <div id="sum-gift-row" class="hidden flex justify-between text-emerald-400 font-bold">
-          <span id="sum-gift-lbl">Sadakat Hediyesi</span>
-          <span id="sum-gift-val">-75 ₺</span>
+          <span id="sum-gift-lbl">Sadakat Hediyesi (1 Ürün, Max 250 ₺)</span>
+          <span id="sum-gift-val">-0 ₺</span>
         </div>
         <div class="flex justify-between text-base font-extrabold pt-2 border-t border-white/15">
           <span id="sum-tot-lbl">Ödenecek Net Tutar</span>
@@ -306,7 +338,7 @@
       </div>
 
       <button onclick="submitCustomerOrder()" id="btn-submit-order" class="w-full py-3.5 rounded-2xl caramel-btn font-extrabold text-sm">
-        Siparişi Onayla (Komisyonsuz)
+        Siparişi Onayla
       </button>
     </div>
   </div>
@@ -728,6 +760,44 @@
     let reviewOrderId = null;
     let selectedStars = 0;
 
+    // التحقق هل العميل فتح حساب (بروفايل) أم يتصفح كزائر
+    function isRegisteredMember() {
+      const prof = Core.loadCustomer();
+      return Boolean(prof && String(prof.name || "").trim().length >= 2 && String(prof.contact || "").trim().length >= 4);
+    }
+
+    // حساب سعر الوحدة للعميل (العضو المسجل يحصل على سعر المنيو المخفض 15%، والزائر يدفع السعر الكامل بدون تخفيض)
+    function getEffectiveUnitPrice(itemId, variantIdx) {
+      const memberPrice = Core.getCanonicalPrice(itemId, variantIdx);
+      if (isRegisteredMember()) return memberPrice;
+      return Math.round(memberPrice / (1 - branchInfo.directDiscountRate));
+    }
+
+    function syncMembershipUI() {
+      const registered = isRegisteredMember();
+      const couponsBtnWrap = document.getElementById("hdr-coupons-wrapper");
+      const promoJoinBtn = document.getElementById("promo-join-btn");
+      const badgeEl = document.getElementById("acc-status-badge");
+      const logoutBtn = document.getElementById("acc-logout-btn");
+
+      if (couponsBtnWrap) couponsBtnWrap.classList.toggle("hidden", !registered);
+      if (promoJoinBtn) promoJoinBtn.classList.toggle("hidden", registered);
+      if (logoutBtn) logoutBtn.classList.toggle("hidden", !registered);
+      if (badgeEl) {
+        badgeEl.textContent = registered ? "VIP Üye ✓" : "Misafir";
+        badgeEl.className = registered
+          ? "px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold shrink-0"
+          : "px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold shrink-0";
+      }
+
+      const gate = document.getElementById("loyalty-guest-gate");
+      const memberCard = document.getElementById("loyalty-member-card");
+      if (gate && memberCard) {
+        gate.classList.toggle("hidden", registered);
+        memberCard.classList.toggle("hidden", !registered);
+      }
+    }
+
     function showToast(msg) {
       const box = document.getElementById("toast-box");
       const txt = document.getElementById("toast-msg");
@@ -752,51 +822,56 @@
       });
 
       const t = i18n[lang];
-      document.getElementById("hdr-subtitle").textContent = t.subtitle;
-      document.getElementById("hdr-coupons-btn").textContent = t.couponsBtn;
-      document.getElementById("promo-badge").textContent = t.directBadge;
-      document.getElementById("promo-title").textContent = t.promoTitle;
-      document.getElementById("promo-sub").textContent = t.promoSub;
-      document.getElementById("nav-txt-menu").textContent = t.tabMenu;
-      document.getElementById("nav-txt-loyalty").textContent = t.tabLoyalty;
-      document.getElementById("nav-txt-orders").textContent = t.tabOrders;
-      document.getElementById("nav-txt-account").textContent = t.tabAccount;
-      document.getElementById("cart-bar-label").textContent = t.cartView;
-      document.getElementById("modal-cart-title").textContent = t.cartTitle;
-      document.getElementById("lbl-order-type").textContent = t.orderTypeLabel;
-      document.getElementById("btn-type-delivery").textContent = t.typeDelivery;
-      document.getElementById("btn-type-pickup").textContent = t.typePickup;
-      document.getElementById("btn-type-table").textContent = t.typeTable;
-      document.getElementById("chk-name-lbl").textContent = t.nameLabel + " *";
-      document.getElementById("chk-contact-lbl").textContent = t.phoneLabel + " *";
-      document.getElementById("chk-address-lbl").textContent = t.addressLabel + " *";
-      document.getElementById("chk-table-lbl").textContent = t.tableLabel + " *";
-      document.getElementById("chk-address").placeholder = t.addressPlaceholder;
-      document.getElementById("chk-pay-lbl").textContent = t.paymentLabel;
-      document.getElementById("opt-pay-cash").textContent = t.payCash;
-      document.getElementById("opt-pay-card").textContent = t.payCard;
-      document.getElementById("chk-use-gift-lbl").textContent = t.useRewardCheck;
-      document.getElementById("sum-app-lbl").textContent = t.appCompareLabel;
-      document.getElementById("sum-disc-lbl").textContent = t.webDiscount;
-      document.getElementById("sum-tot-lbl").textContent = t.total;
-      document.getElementById("btn-submit-order").textContent = t.submitOrder;
-      document.getElementById("loy-title").textContent = t.loyaltyTitle;
-      document.getElementById("loy-desc").textContent = t.loyaltyDesc;
-      document.getElementById("loy-gifts-label").textContent = t.earnedGifts;
-      document.getElementById("loy-redeem-btn").textContent = t.useGiftNow;
-      document.getElementById("geo-btn-text").textContent = t.geoBtn;
-      document.getElementById("acc-title").textContent = t.accountTitle;
-      document.getElementById("acc-sub").textContent = t.accountSub;
-      document.getElementById("acc-name-lbl").textContent = t.nameLabel;
-      document.getElementById("acc-contact-lbl").textContent = t.phoneLabel;
-      document.getElementById("acc-address-lbl").textContent = t.addressLabel;
-      document.getElementById("acc-save-btn").textContent = t.saveAccountBtn;
-      document.getElementById("ord-page-title").textContent = t.tabOrders;
+      const registered = isRegisteredMember();
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      const setPh = (id, val) => { const el = document.getElementById(id); if (el) el.placeholder = val; };
 
+      setTxt("hdr-subtitle", t.subtitle);
+      setTxt("hdr-coupons-btn", t.couponsBtn);
+      setTxt("promo-badge", registered ? t.directBadge : (lang === "ar" ? "اطلب مباشرة أو افتح حساباً للخصم" : "Hesap Aç %15 İndirim Kazan"));
+      setTxt("promo-title", t.promoTitle);
+      setTxt("promo-sub", t.promoSub);
+      setTxt("nav-txt-menu", t.tabMenu);
+      setTxt("nav-txt-loyalty", t.tabLoyalty);
+      setTxt("nav-txt-orders", t.tabOrders);
+      setTxt("nav-txt-account", t.tabAccount);
+      setTxt("cart-bar-label", t.cartView);
+      setTxt("modal-cart-title", t.cartTitle);
+      setTxt("lbl-order-type", t.orderTypeLabel);
+      setTxt("btn-type-delivery", t.typeDelivery);
+      setTxt("btn-type-pickup", t.typePickup);
+      setTxt("btn-type-table", t.typeTable);
+      setTxt("chk-name-lbl", t.nameLabel + " *");
+      setTxt("chk-contact-lbl", t.phoneLabel + " *");
+      setTxt("chk-address-lbl", t.addressLabel + " *");
+      setTxt("chk-table-lbl", t.tableLabel + " *");
+      setPh("chk-address", t.addressPlaceholder);
+      setTxt("chk-pay-lbl", t.paymentLabel);
+      setTxt("opt-pay-cash", t.payCash);
+      setTxt("opt-pay-card", t.payCard);
+      setTxt("sum-app-lbl", t.appCompareLabel);
+      setTxt("sum-disc-lbl", t.webDiscount);
+      setTxt("sum-tot-lbl", t.total);
+      setTxt("btn-submit-order", t.submitOrder);
+      setTxt("loy-title", t.loyaltyTitle);
+      setTxt("loy-desc", t.loyaltyDesc);
+      setTxt("loy-gifts-label", t.earnedGifts);
+      setTxt("loy-redeem-btn", t.useGiftNow);
+      setTxt("geo-btn-text", t.geoBtn);
+      setTxt("acc-title", t.accountTitle);
+      setTxt("acc-sub", t.accountSub);
+      setTxt("acc-name-lbl", t.nameLabel);
+      setTxt("acc-contact-lbl", t.phoneLabel);
+      setTxt("acc-address-lbl", t.addressLabel);
+      setTxt("acc-save-btn", t.saveAccountBtn);
+      setTxt("ord-page-title", t.tabOrders);
+
+      syncMembershipUI();
       renderCategories();
       renderMenu();
       renderLoyalty();
       renderOrders();
+      updateCartBar();
       if (!document.getElementById("cart-modal").classList.contains("hidden")) {
         renderCartItems();
         renderCartSummary();
@@ -844,17 +919,20 @@
 
     function renderMenu() {
       const t = i18n[currentLang];
+      const registered = isRegisteredMember();
       const grid = document.getElementById("menu-grid");
       const filtered = activeCategory === "all"
         ? menuItems
         : menuItems.filter(m => m.category === activeCategory);
 
       grid.innerHTML = filtered.map(item => {
-        const defaultPrice = item.variants[0].price;
-        const appPrice = Math.round(defaultPrice / (1 - branchInfo.directDiscountRate));
-        const variantOptions = item.variants.map((v, idx) =>
-          `<option value="${idx}">${Core.escapeHTML(v.label[currentLang])} • ${v.price} ₺</option>`
-        ).join("");
+        const memberPrice = item.variants[0].price;
+        const fullPrice = Math.round(memberPrice / (1 - branchInfo.directDiscountRate));
+        const activePrice = registered ? memberPrice : fullPrice;
+        const variantOptions = item.variants.map((v, idx) => {
+          const vp = registered ? v.price : Math.round(v.price / (1 - branchInfo.directDiscountRate));
+          return `<option value="${idx}">${Core.escapeHTML(v.label[currentLang])} • ${vp} ₺</option>`;
+        }).join("");
 
         return `
           <div class="pastry-card rounded-3xl p-3.5 flex gap-3.5 items-center">
@@ -876,8 +954,8 @@
 
               <div class="flex items-center justify-between pt-1">
                 <div>
-                  <span id="app-price-${item.id}" class="text-[11px] text-[#78665A] line-through mr-1">${appPrice} ₺</span>
-                  <span id="price-${item.id}" class="text-sm font-extrabold text-[#C86D11]">${defaultPrice} ₺</span>
+                  ${registered ? `<span id="app-price-${item.id}" class="text-[11px] text-[#78665A] line-through mr-1">${fullPrice} ₺</span>` : `<span id="app-price-${item.id}" class="hidden"></span>`}
+                  <span id="price-${item.id}" class="text-sm font-extrabold text-[#C86D11]">${activePrice} ₺</span>
                 </div>
                 <button onclick="handleAddProduct('${item.id}')" class="caramel-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold">
                   + ${t.addBtn}
@@ -892,11 +970,18 @@
     function updateCardPrice(itemId) {
       const item = menuItems.find(m => m.id === itemId);
       if (!item) return;
+      const registered = isRegisteredMember();
       const vIdx = Number(document.getElementById("var-" + itemId).value || 0);
-      const price = item.variants[vIdx].price;
-      const appPrice = Math.round(price / (1 - branchInfo.directDiscountRate));
-      document.getElementById("price-" + itemId).textContent = price + " ₺";
-      document.getElementById("app-price-" + itemId).textContent = appPrice + " ₺";
+      const memberPrice = item.variants[vIdx].price;
+      const fullPrice = Math.round(memberPrice / (1 - branchInfo.directDiscountRate));
+      document.getElementById("price-" + itemId).textContent = (registered ? memberPrice : fullPrice) + " ₺";
+      const appEl = document.getElementById("app-price-" + itemId);
+      if (registered) {
+        appEl.classList.remove("hidden");
+        appEl.textContent = fullPrice + " ₺";
+      } else {
+        appEl.classList.add("hidden");
+      }
     }
 
     // ==================== CUSTOM CAKE & CART ACTIONS ====================
@@ -964,15 +1049,19 @@
 
     function openCartModal() {
       if (cart.length === 0) return;
+      const registered = isRegisteredMember();
       const prof = Core.loadCustomer();
       if (!document.getElementById("chk-name").value) document.getElementById("chk-name").value = prof.name || "";
       if (!document.getElementById("chk-contact").value) document.getElementById("chk-contact").value = prof.contact || "";
       if (!document.getElementById("chk-address").value) document.getElementById("chk-address").value = prof.address || "";
 
+      document.getElementById("chk-coupon-box").classList.toggle("hidden", !registered);
+      document.getElementById("chk-guest-notice").classList.toggle("hidden", registered);
+
       const state = Core.loadState();
       const giftBox = document.getElementById("use-gift-box");
       const giftChk = document.getElementById("chk-use-gift");
-      if (state.loyalty.freeRewards > 0) {
+      if (registered && state.loyalty.freeRewards > 0) {
         giftBox.classList.remove("hidden");
       } else {
         giftBox.classList.add("hidden");
@@ -1004,7 +1093,7 @@
       const container = document.getElementById("cart-items-container");
       container.innerHTML = cart.map((c, idx) => {
         const item = menuItems.find(m => m.id === c.itemId);
-        const unitPrice = Core.getCanonicalPrice(c.itemId, c.variantIdx);
+        const unitPrice = getEffectiveUnitPrice(c.itemId, c.variantIdx);
         return `
           <div class="bg-white p-3 rounded-2xl border border-[#D4A359]/25 flex items-center justify-between gap-2">
             <div class="min-w-0">
@@ -1020,6 +1109,61 @@
           </div>
         `;
       }).join("");
+    }
+
+    // ==================== LOYALTY QR & GEOFENCING ====================
+    function renderLoyalty() {
+      syncMembershipUI();
+      if (!isRegisteredMember()) return;
+
+      const state = Core.loadState();
+      const { stamps, freeRewards, customerQrId } = state.loyalty;
+      document.getElementById("loy-count-text").textContent = `${stamps} / 5`;
+      document.getElementById("loy-gifts-count").textContent = `${freeRewards} Bedava`;
+
+      const redeemBtn = document.getElementById("loy-redeem-btn");
+      redeemBtn.disabled = freeRewards <= 0;
+
+      const qrImg = document.getElementById("loyalty-qr-img");
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(customerQrId)}`;
+
+      const slots = document.getElementById("stamps-slots");
+      slots.innerHTML = Array.from({ length: 5 }, (_, i) => {
+        const filled = i < stamps;
+        return `
+          <div class="aspect-square rounded-2xl flex items-center justify-center text-lg font-extrabold border ${
+            filled
+              ? "bg-[#D4A359] text-[#23120B] border-[#F3E5AB] shadow-md"
+              : "bg-white/5 text-white/30 border-white/15"
+          }">
+            ${filled ? "🥐" : i + 1}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function redeemOneGiftToCart() {
+      if (!isRegisteredMember()) {
+        showToast("⚠️ Hediye kullanmak için önce hesap açmalısınız.");
+        switchTab("account");
+        return;
+      }
+      const state = Core.loadState();
+      if (state.loyalty.freeRewards <= 0) {
+        showToast("⚠️ Henüz birikmiş bedava hakkınız yok.");
+        return;
+      }
+      if (cart.length === 0) {
+        cart.push({ itemId: "ekler-siyah", variantIdx: 1, qty: 1, extraNote: "🎁 Sadakat Hediyesi (1 Ürün, Max 250 ₺)" });
+        updateCartBar();
+      }
+      openCartModal();
+      const chk = document.getElementById("chk-use-gift");
+      if (chk) {
+        chk.checked = true;
+        renderCartSummary();
+      }
+      showToast("🎁 1 adet bedava ürün hediyeniz (Max 250 ₺) sepete uygulandı!");
     }
 
     // ==================== LOYALTY QR & GEOFENCING ====================
@@ -1220,14 +1364,17 @@
         bar.classList.add("hidden");
         return;
       }
-      // الأسعار في المنيو هي الأسعار المباشرة الصافية للعميل
-      const directSum = cart.reduce((s, c) => s + Core.getCanonicalPrice(c.itemId, c.variantIdx) * c.qty, 0);
+      const sum = cart.reduce((s, c) => s + getEffectiveUnitPrice(c.itemId, c.variantIdx) * c.qty, 0);
       document.getElementById("cart-badge-count").textContent = totalQty;
-      document.getElementById("cart-bar-total").textContent = directSum + " ₺";
+      document.getElementById("cart-bar-total").textContent = sum + " ₺";
       bar.classList.remove("hidden");
     }
 
     function applyCouponCode() {
+      if (!isRegisteredMember()) {
+        showToast("⚠️ Kupon kullanmak için hesap açmalısınız.");
+        return;
+      }
       const code = document.getElementById("chk-coupon-input").value.trim().toUpperCase();
       if (!code) {
         activeCoupon = null;
@@ -1243,24 +1390,39 @@
       renderCartSummary();
       showToast(`🎟️ ${found.code} uygulandı!`);
     }
+
+    // حساب قيمة الهدية المجانية: منتج واحد فقط بحد أقصى 250 ليرة
+    function calculateSingleItemGiftDeduction() {
+      if (!cart.length) return 0;
+      const eligiblePrices = cart.map(c => getEffectiveUnitPrice(c.itemId, c.variantIdx)).filter(p => p <= 250);
+      if (eligiblePrices.length > 0) {
+        return Math.max(...eligiblePrices);
+      }
+      return 250;
+    }
+
     function renderCartSummary() {
-      // الأسعار المعروضة في القائمة هي الأسعار المباشرة المخفّضة بالفعل بنسبة 15%
-      const directSubtotal = cart.reduce((s, c) => s + Core.getCanonicalPrice(c.itemId, c.variantIdx) * c.qty, 0);
-      const appEquivalentTotal = Math.round(directSubtotal / (1 - branchInfo.directDiscountRate));
-      const directSavings = Math.max(0, appEquivalentTotal - directSubtotal);
+      const registered = isRegisteredMember();
+      const subtotal = cart.reduce((s, c) => s + getEffectiveUnitPrice(c.itemId, c.variantIdx) * c.qty, 0);
+      const memberEquivalent = cart.reduce((s, c) => s + Core.getCanonicalPrice(c.itemId, c.variantIdx) * c.qty, 0);
+      const fullEquivalent = Math.round(memberEquivalent / (1 - branchInfo.directDiscountRate));
+      const directSavings = registered ? Math.max(0, fullEquivalent - subtotal) : 0;
 
       let couponDeduction = 0;
-      if (activeCoupon) {
-        // خصم إضافي 5% فوق خصم الموقع عند إدخال كود مثل OGRENCI20
+      if (registered && activeCoupon) {
         const extraRate = Math.max(0, (activeCoupon.discountPercent - 15) / 100);
-        couponDeduction = Math.round(directSubtotal * extraRate);
+        couponDeduction = Math.round(subtotal * extraRate);
       }
 
-      const useGift = document.getElementById("chk-use-gift").checked;
-      const giftDeduction = useGift ? Math.min(75, directSubtotal - couponDeduction) : 0;
-      const total = Math.max(0, directSubtotal - couponDeduction - giftDeduction);
+      const useGift = registered && document.getElementById("chk-use-gift").checked;
+      const maxGiftValue = calculateSingleItemGiftDeduction();
+      const giftDeduction = useGift ? Math.min(maxGiftValue, subtotal - couponDeduction) : 0;
+      const total = Math.max(0, subtotal - couponDeduction - giftDeduction);
 
-      document.getElementById("sum-app-val").textContent = appEquivalentTotal + " ₺";
+      document.getElementById("chk-gift-badge-val").textContent = "-" + maxGiftValue + " ₺";
+      document.getElementById("sum-app-row").classList.toggle("hidden", !registered);
+      document.getElementById("sum-disc-row").classList.toggle("hidden", !registered);
+      document.getElementById("sum-app-val").textContent = fullEquivalent + " ₺";
       document.getElementById("sum-disc-val").textContent = "-" + directSavings + " ₺";
 
       document.getElementById("sum-coupon-row").classList.toggle("hidden", couponDeduction <= 0);
@@ -1292,23 +1454,33 @@
         return;
       }
 
-      // حفظ بيانات العميل تلقائياً للطلبات القادمة
-      Core.saveCustomer({ name, contact, address: address || Core.loadCustomer().address });
-
-      const directSubtotal = cart.reduce((s, c) => s + Core.getCanonicalPrice(c.itemId, c.variantIdx) * c.qty, 0);
+      // التحقق هل العميل يملك حساباً مسبقاً (الزائر يطلب مباشرة بدون تخفيض وبدون ختم ولاء)
+      const registered = isRegisteredMember();
+      const subtotal = cart.reduce((s, c) => s + getEffectiveUnitPrice(c.itemId, c.variantIdx) * c.qty, 0);
       let couponDeduction = 0;
-      if (activeCoupon) {
+      if (registered && activeCoupon) {
         const extraRate = Math.max(0, (activeCoupon.discountPercent - 15) / 100);
-        couponDeduction = Math.round(directSubtotal * extraRate);
+        couponDeduction = Math.round(subtotal * extraRate);
       }
 
       const state = Core.loadState();
-      const useGift = document.getElementById("chk-use-gift").checked && state.loyalty.freeRewards > 0;
-      const giftDeduction = useGift ? Math.min(75, directSubtotal - couponDeduction) : 0;
-      const finalTotal = Math.max(0, directSubtotal - couponDeduction - giftDeduction);
+      const useGift = registered && document.getElementById("chk-use-gift").checked && state.loyalty.freeRewards > 0;
+      const giftDeduction = useGift ? Math.min(calculateSingleItemGiftDeduction(), subtotal - couponDeduction) : 0;
+      const finalTotal = Math.max(0, subtotal - couponDeduction - giftDeduction);
 
       if (useGift) {
         state.loyalty.freeRewards -= 1;
+      }
+
+      // إضافة الختم تلقائياً عند الطلب للأعضاء المسجلين فقط
+      let stampEarnedNow = false;
+      if (registered && !useGift) {
+        state.loyalty.stamps += 1;
+        stampEarnedNow = true;
+        if (state.loyalty.stamps >= 5) {
+          state.loyalty.stamps -= 5;
+          state.loyalty.freeRewards += 1;
+        }
       }
 
       const orderItems = cart.map(c => {
@@ -1317,7 +1489,7 @@
           title: item.name.tr,
           variant: item.variants[c.variantIdx].label.tr,
           qty: c.qty,
-          unitPrice: Core.getCanonicalPrice(c.itemId, c.variantIdx),
+          unitPrice: getEffectiveUnitPrice(c.itemId, c.variantIdx),
           extraNote: c.extraNote
         };
       });
@@ -1331,18 +1503,20 @@
         csrf: Core.getCSRFToken(),
         customerName: name,
         customerContact: contact,
+        isMember: registered,
         orderType,
         location: locationLabel,
         payment,
         items: orderItems,
-        subtotal: directSubtotal,
-        savedCommission: Math.round(directSubtotal * 0.30), // التوفير الفعلي لصاحب المحل من عمولة 30%
+        subtotal,
+        savedCommission: Math.round(subtotal * 0.30),
         total: finalTotal,
         usedGift: useGift,
-        status: "preparing", // preparing -> onway -> delivered
-        stampAwarded: false, // يُضاف الختم فقط عند التسليم!
+        status: "preparing",
+        stampAwarded: stampEarnedNow,
         rated: false,
-        createdAt: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
+        createdAt: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }),
+        createdDate: new Date().toISOString().slice(0, 10)
       };
 
       state.orders.unshift(newOrder);
@@ -1353,12 +1527,22 @@
       document.getElementById("chk-coupon-input").value = "";
       updateCartBar();
       closeCartModal();
-      showToast("🎉 Siparişiniz şubeye iletildi! Teslim alınca damganız eklenecek.");
+      renderLoyalty();
+      showToast(
+        registered
+          ? "🎉 Siparişiniz alındı ve +1 Sadakat Damganız otomatik eklendi!"
+          : "🎉 Siparişiniz şubeye iletildi! (Üye olarak sonraki siparişlerde %15 indirim ve 5 Al 6.'sı Bizden kazanabilirsiniz)"
+      );
       switchTab("orders");
     }
 
     // ==================== COUPONS & ACCOUNT ====================
     function openCouponsModal() {
+      if (!isRegisteredMember()) {
+        showToast("⚠️ Kuponları görmek için önce hesap açmalısınız.");
+        switchTab("account");
+        return;
+      }
       const state = Core.loadState();
       const container = document.getElementById("coupons-list-container");
       let html = "";
@@ -1367,8 +1551,8 @@
         html += `
           <div class="bg-[#23120B] text-[#FAF6F0] p-4 rounded-2xl border border-[#D4A359] flex items-center justify-between">
             <div>
-              <span class="text-[10px] text-[#D4A359] font-bold uppercase">Sadakat Ödülü</span>
-              <p class="font-bold text-sm">${state.loyalty.freeRewards} Adet Bedava Ekler / Kahve</p>
+              <span class="text-[10px] text-[#D4A359] font-bold uppercase">5 Al 6.'sı Bizden Ödülü</span>
+              <p class="font-bold text-sm">${state.loyalty.freeRewards} Adet Bedava Ürün (Max 250 ₺)</p>
             </div>
             <button onclick="closeCouponsModal(); redeemOneGiftToCart();" class="px-3 py-1.5 rounded-xl bg-[#D4A359] text-[#23120B] text-xs font-extrabold">Kullan</button>
           </div>
@@ -1412,11 +1596,26 @@
     }
 
     function handleSaveAccount() {
-      const name = document.getElementById("acc-name").value;
-      const contact = document.getElementById("acc-contact").value;
-      const address = document.getElementById("acc-address").value;
+      const name = document.getElementById("acc-name").value.trim();
+      const contact = document.getElementById("acc-contact").value.trim();
+      const address = document.getElementById("acc-address").value.trim();
+      if (name.length < 2 || contact.length < 4) {
+        showToast("⚠️ Hesap açmak için Ad Soyad ve Telefon/Gmail bilgilerini girin.");
+        return;
+      }
       Core.saveCustomer({ name, contact, address });
-      showToast("✅ Hesap ve adres bilgileriniz kaydedildi!");
+      setLang(currentLang);
+      showToast("🎉 Hesabınız açıldı! Kuponlarım, %15 indirim ve 5 Al 6.'sı Bizden aktif edildi.");
+    }
+
+    function handleLogoutAccount() {
+      localStorage.removeItem("eklercim_100yil_customer_v2");
+      document.getElementById("acc-name").value = "";
+      document.getElementById("acc-contact").value = "";
+      document.getElementById("acc-address").value = "";
+      activeCoupon = null;
+      setLang(currentLang);
+      showToast("ℹ️ Hesaptan çıkış yapıldı (Misafir modu).");
     }
 
     // مزامنة تلقائية إذا تغيرت الحالة من الكاشير
