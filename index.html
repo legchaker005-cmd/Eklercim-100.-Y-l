@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Eklercim Pasta & Cafe • Karabük 100. Yıl</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=Cairo:wght@500;600;700;800&display=swap');
+    :root { --cocoa-dark:#23120B; --cream-bg:#FAF6F0; --cream-card:#FFFFFF; --caramel:#C86D11; --gold-accent:#D4A359; --text-main:#23120B; --text-muted:#78665A; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Inter', sans-serif; background-color: var(--cream-bg); color: var(--text-main); margin: 0; padding: 0; overflow-x: hidden; }
+    body[dir="rtl"] { font-family: 'Cairo', 'Inter', sans-serif; }
+    .font-serif-luxury { font-family: 'Playfair Display', serif; }
+    body[dir="rtl"] .font-serif-luxury { font-family: 'Cairo', sans-serif; }
+    .glass-header { background: rgba(250, 246, 240, 0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(212, 163, 89, 0.22); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pastry-card { background: var(--cream-card); border: 1px solid rgba(212, 163, 89, 0.18); box-shadow: 0 8px 24px -6px rgba(35, 18, 11, 0.06); transition: transform 0.22s ease, box-shadow 0.22s ease; }
+    .gold-gradient { background: linear-gradient(135deg, #23120B 0%, #3E2114 60%, #57301D 100%); }
+    .caramel-btn { background: linear-gradient(135deg, #C86D11 0%, #A85508 100%); color: #FFFFFF; box-shadow: 0 6px 18px -4px rgba(200, 109, 17, 0.45); transition: all 0.2s ease; }
+    .caramel-btn:active { transform: scale(0.97); }
+    @keyframes slideUp { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-sheet { animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+  </style>
+  <script>
+    // دالة معالجة صور المنتجات عند تعذر التحميل
+    window.handleImgError = function (img, label) {
+      if (!img || img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "1";
+      const safe = encodeURIComponent((label || "Eklercim").slice(0, 16));
+      img.src = "https://placehold.co/400x400/23120B/D4A359?text=" + safe;
+    };
+  </script>
+</head>
+<body class="pb-28">
+
+  <!-- Toast Notification (بديل آمن لـ alert) -->
+  <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden max-w-[92vw]">
+    <div id="toast-msg" class="bg-[#23120B] text-[#FAF6F0] border border-[#D4A359]/40 px-4 py-3 rounded-2xl shadow-2xl text-sm font-semibold flex items-center gap-2"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="glass-header sticky top-0 z-40 px-4 py-3">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl gold-gradient flex items-center justify-center text-[#D4A359] font-serif-luxury font-bold text-xl shadow-md">
+          E
+        </div>
+        <div>
+          <h1 class="font-serif-luxury font-bold text-base sm:text-lg leading-tight text-[#23120B]">Eklercim Pasta & Cafe</h1>
+          <p id="hdr-subtitle" class="text-[11px] font-medium text-[#78665A]">Karabük 100. Yıl • 07:00 - 02:00</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <!-- زر قائمة الكوبونات -->
+        <button onclick="openCouponsModal()" class="px-2.5 py-1.5 rounded-xl bg-[#D4A359]/20 border border-[#D4A359]/40 text-[#23120B] text-xs font-bold flex items-center gap-1 active:scale-95 transition">
+          <span>🎟️</span>
+          <span id="hdr-coupons-btn">Kuponlarım</span>
+        </button>
+
+        <!-- محول اللغات -->
+        <div class="flex bg-[#23120B]/10 p-0.5 rounded-xl text-[11px] font-bold">
+          <button onclick="setLang('tr')" id="lang-tr" class="px-2 py-1 rounded-lg bg-[#23120B] text-white transition">TR</button>
+          <button onclick="setLang('ar')" id="lang-ar" class="px-2 py-1 rounded-lg text-[#23120B] transition">AR</button>
+          <button onclick="setLang('en')" id="lang-en" class="px-2 py-1 rounded-lg text-[#23120B] transition">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-xl mx-auto px-4 pt-4">
+
+    <!-- ==================== TAB 1: MENU ==================== -->
+    <section id="view-menu" class="space-y-4">
+      <!-- Promo Hero Banner -->
+      <div class="gold-gradient rounded-3xl p-5 text-[#FAF6F0] relative overflow-hidden shadow-xl">
+        <div class="relative z-10 space-y-2">
+          <span id="promo-badge" class="inline-block px-3 py-1 rounded-full bg-[#D4A359]/25 border border-[#D4A359]/40 text-[#F3E5AB] text-[11px] font-bold">
+            %15 Web İndirimi Aktif
+          </span>
+          <h2 id="promo-title" class="font-serif-luxury text-xl sm:text-2xl font-bold leading-snug">
+            Yemeksepeti'ne Komisyon Yok, Size %15 İndirim Var!
+          </h2>
+          <p id="promo-sub" class="text-xs text-[#FAF6F0]/80">
+            100. Yıl içi hızlı teslimat • 5 Al 1 Bedava QR Sadakat Kartı
+          </p>
+        </div>
+        <div class="absolute -right-6 -bottom-6 text-8xl opacity-15 select-none">🥐</div>
+      </div>
+
+      <!-- Categories Bar -->
+      <div id="category-bar" class="flex gap-2 overflow-x-auto no-scrollbar py-1"></div>
+
+      <!-- Products Grid -->
+      <div id="menu-grid" class="grid grid-cols-1 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== TAB 2: LOYALTY QR ==================== -->
+    <section id="view-loyalty" class="hidden space-y-4">
+      <div class="gold-gradient rounded-3xl p-6 text-[#FAF6F0] shadow-xl space-y-5">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-[#D4A359] font-bold">Eklercim VIP Club</span>
+            <h2 id="loy-title" class="font-serif-luxury text-2xl font-bold mt-0.5">5 Al, 6.'sı Bedava!</h2>
+            <p id="loy-desc" class="text-xs text-[#FAF6F0]/80 mt-1 leading-relaxed">
+              Siparişiniz teslim edildiğinde damganız otomatik eklenir. Hediyelerinizi biriktirip dilediğiniz zaman kullanabilirsiniz.
+            </p>
+          </div>
+          <div class="bg-white p-2 rounded-2xl shrink-0 shadow-md">
+            <img id="loyalty-qr-img" src="" alt="QR" class="w-16 h-16" />
+          </div>
+        </div>
+
+        <!-- 5 Stamps Visual (للعرض فقط - لا يمكن للعميل التعديل يدوياً) -->
+        <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+          <div class="flex justify-between text-xs font-bold mb-3">
+            <span id="loy-progress-label">Damga Durumu (Otomatik)</span>
+            <span id="loy-count-text" class="text-[#F3E5AB]">0 / 5</span>
+          </div>
+          <div id="stamps-slots" class="grid grid-cols-5 gap-2.5"></div>
+        </div>
+
+        <!-- Accumulated Rewards Box -->
+        <div class="bg-[#D4A359]/20 border border-[#D4A359]/40 rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <p id="loy-gifts-label" class="text-xs text-[#F3E5AB]">Biriken Bedava Hakkınız</p>
+            <p id="loy-gifts-count" class="text-2xl font-extrabold text-white mt-0.5">0 Bedava</p>
+          </div>
+          <button onclick="redeemOneGiftToCart()" id="loy-redeem-btn" class="px-4 py-2.5 rounded-xl bg-[#D4A359] text-[#23120B] font-extrabold text-xs shadow-lg disabled:opacity-40 active:scale-95 transition">
+            1 Hediye Kullan
+          </button>
+        </div>
+
+        <!-- Geofencing Proximity Alert Button -->
+        <button onclick="enableProximityReminder()" id="geo-btn" class="w-full py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold flex items-center justify-center gap-2 transition">
+          <span>📍</span>
+          <span id="geo-btn-text">Yakınlık Bildirimini Aç (100. Yıl)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MY ORDERS & RATING SHIELD ==================== -->
+    <section id="view-orders" class="hidden space-y-4">
+      <h2 id="ord-page-title" class="font-serif-luxury text-xl font-bold text-[#23120B]">Siparişlerim</h2>
+      <div id="customer-orders-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 4: CUSTOMER ACCOUNT ==================== -->
+    <section id="view-account" class="hidden space-y-4">
+      <div class="pastry-card rounded-3xl p-5 space-y-4">
+        <div>
+          <h2 id="acc-title" class="font-serif-luxury text-xl font-bold text-[#23120B]">Müşteri Hesabım</h2>
+          <p id="acc-sub" class="text-xs text-[#78665A] mt-1">
+            Bilgilerinizi kaydedin, sonraki siparişlerinizde adresiniz otomatik dolsun.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label id="acc-name-lbl" class="block text-xs font-bold mb-1">Ad Soyad</label>
+            <input id="acc-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4A359]/40 bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#C86D11]" placeholder="Adınız Soyadınız" />
+          </div>
+          <div>
+            <label id="acc-contact-lbl" class="block text-xs font-bold mb-1">Telefon veya E-posta (Gmail)</label>
+            <input id="acc-contact" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4A359]/40 bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#C86D11]" placeholder="05XX XXX XX XX / mail@gmail.com" />
+          </div>
+          <div>
+            <label id="acc-address-lbl" class="block text-xs font-bold mb-1">Teslimat Adresi</label>
+            <textarea id="acc-address" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4A359]/40 bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#C86D11]" placeholder="100. Yıl Mah. Sokak, Bina No, Daire..."></textarea>
+          </div>
+          <button onclick="handleSaveAccount()" id="acc-save-btn" class="w-full py-3 rounded-2xl caramel-btn font-bold text-sm">
+            Bilgilerimi Kaydet
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Cart Bar -->
+  <div id="floating-cart-bar" class="fixed bottom-20 left-1/2 -translate-x-1/2 w-[92%] max-w-xl z-30 hidden">
+    <button onclick="openCartModal()" class="w-full caramel-btn py-3.5 px-5 rounded-2xl flex items-center justify-between font-bold text-sm shadow-2xl">
+      <div class="flex items-center gap-2.5">
+        <span id="cart-badge-count" class="bg-white text-[#C86D11] w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">0</span>
+        <span id="cart-bar-label">Sepeti Gör</span>
+      </div>
+      <span id="cart-bar-total" class="text-base font-extrabold">0 ₺</span>
+    </button>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="glass-header fixed bottom-0 inset-x-0 z-40 border-t border-[#D4A359]/25">
+    <div class="max-w-xl mx-auto grid grid-cols-4 py-2 px-2 text-center">
+      <button onclick="switchTab('menu')" id="nav-menu" class="flex flex-col items-center gap-0.5 py-1 rounded-xl text-[#C86D11] font-bold">
+        <span class="text-lg">🍰</span>
+        <span id="nav-txt-menu" class="text-[11px]">Menü</span>
+      </button>
+      <button onclick="switchTab('loyalty')" id="nav-loyalty" class="flex flex-col items-center gap-0.5 py-1 rounded-xl text-[#78665A] font-medium">
+        <span class="text-lg">🎁</span>
+        <span id="nav-txt-loyalty" class="text-[11px]">Sadakat QR</span>
+      </button>
+      <button onclick="switchTab('orders')" id="nav-orders" class="flex flex-col items-center gap-0.5 py-1 rounded-xl text-[#78665A] font-medium relative">
+        <span class="text-lg">🧾</span>
+        <span id="nav-txt-orders" class="text-[11px]">Siparişlerim</span>
+      </button>
+      <button onclick="switchTab('account')" id="nav-account" class="flex flex-col items-center gap-0.5 py-1 rounded-xl text-[#78665A] font-medium">
+        <span class="text-lg">👤</span>
+        <span id="nav-txt-account" class="text-[11px]">Hesabım</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL: CART & CHECKOUT ==================== -->
+  <div id="cart-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-end justify-center">
+    <div class="bg-[#FAF6F0] w-full max-w-xl rounded-t-3xl max-h-[90vh] overflow-y-auto p-5 modal-sheet space-y-4">
+      <div class="flex items-center justify-between border-b border-[#D4A359]/25 pb-3">
+        <h3 id="modal-cart-title" class="font-serif-luxury text-xl font-bold">Sipariş Sepetim</h3>
+        <button onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-[#23120B]/10 font-bold">✕</button>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cart-items-container" class="space-y-2.5"></div>
+
+      <!-- Delivery Type -->
+      <div class="space-y-2">
+        <label id="lbl-order-type" class="block text-xs font-bold">Teslimat Şekli</label>
+        <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+          <button type="button" onclick="setOrderType('delivery')" id="btn-type-delivery" class="py-2.5 px-2 rounded-xl bg-[#23120B] text-white">🛵 Adrese Teslim</button>
+          <button type="button" onclick="setOrderType('pickup')" id="btn-type-pickup" class="py-2.5 px-2 rounded-xl bg-white border border-[#D4A359]/40">🛍️ Gel-Al</button>
+          <button type="button" onclick="setOrderType('table')" id="btn-type-table" class="py-2.5 px-2 rounded-xl bg-white border border-[#D4A359]/40">🪑 Masa QR</button>
+        </div>
+      </div>
+
+      <!-- Customer Contact & Free Address Input -->
+      <div class="space-y-2.5 bg-white p-3.5 rounded-2xl border border-[#D4A359]/25">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label id="chk-name-lbl" class="block text-[11px] font-bold mb-1">Ad Soyad *</label>
+            <input id="chk-name" type="text" class="w-full px-3 py-2 rounded-xl border border-[#D4A359]/40 text-xs" />
+          </div>
+          <div>
+            <label id="chk-contact-lbl" class="block text-[11px] font-bold mb-1">Telefon veya Gmail *</label>
+            <input id="chk-contact" type="text" class="w-full px-3 py-2 rounded-xl border border-[#D4A359]/40 text-xs" />
+          </div>
+        </div>
+
+        <div id="chk-address-wrap">
+          <label id="chk-address-lbl" class="block text-[11px] font-bold mb-1">Teslimat Adresi *</label>
+          <input id="chk-address" type="text" class="w-full px-3 py-2 rounded-xl border border-[#D4A359]/40 text-xs" />
+        </div>
+
+        <div id="chk-table-wrap" class="hidden">
+          <label class="block text-[11px] font-bold mb-1">Masa No (1 - 20) *</label>
+          <input id="chk-table" type="number" min="1" max="30" placeholder="Örn: 5" class="w-full px-3 py-2 rounded-xl border border-[#D4A359]/40 text-xs" />
+        </div>
+
+        <div>
+          <label id="chk-pay-lbl" class="block text-[11px] font-bold mb-1">Ödeme Yöntemi</label>
+          <select id="chk-payment" class="w-full px-3 py-2 rounded-xl border border-[#D4A359]/40 text-xs bg-white">
+            <option value="Nakit">Kapıda / Kasada Nakit</option>
+            <option value="Kredi Kartı">Kapıda / Kasada Kredi Kartı</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Use Free Loyalty Gift Toggle -->
+      <div id="use-gift-box" class="hidden bg-[#D4A359]/20 border border-[#D4A359]/50 p-3 rounded-2xl flex items-center justify-between">
+        <label for="chk-use-gift" class="text-xs font-bold flex items-center gap-2 cursor-pointer">
+          <input id="chk-use-gift" type="checkbox" onchange="renderCartSummary()" class="w-4 h-4 accent-[#C86D11]" />
+          <span id="chk-use-gift-lbl">1 Bedava Ekler/Kahve Hakkımı Kullan</span>
+        </label>
+        <span class="text-xs font-extrabold text-[#C86D11]">-95 ₺</span>
+      </div>
+
+      <!-- Summary -->
+      <div class="bg-[#23120B] text-[#FAF6F0] p-4 rounded-2xl space-y-1.5 text-xs">
+        <div class="flex justify-between">
+          <span id="sum-sub-lbl">Ara Toplam</span>
+          <span id="sum-sub-val">0 ₺</span>
+        </div>
+        <div class="flex justify-between text-[#F3E5AB]">
+          <span id="sum-disc-lbl">Doğrudan Sipariş İndirimi (%15)</span>
+          <span id="sum-disc-val">-0 ₺</span>
+        </div>
+        <div id="sum-gift-row" class="hidden flex justify-between text-emerald-400 font-bold">
+          <span id="sum-gift-lbl">Sadakat Hediyesi</span>
+          <span id="sum-gift-val">-95 ₺</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold pt-2 border-t border-white/15">
+          <span id="sum-tot-lbl">Ödenecek Tutar</span>
+          <span id="sum-tot-val" class="text-[#D4A359]">0 ₺</span>
+        </div>
+      </div>
+
+      <button onclick="submitCustomerOrder()" id="btn-submit-order" class="w-full py-3.5 rounded-2xl caramel-btn font-extrabold text-sm">
+        Siparişi Onayla (Komisyonsuz)
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CUSTOM BIRTHDAY CAKE ==================== -->
+  <div id="cake-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#FAF6F0] w-full max-w-md rounded-3xl p-5 space-y-4 shadow-2xl">
+      <div class="flex justify-between items-center">
+        <h3 class="font-serif-luxury text-lg font-bold">🎂 Pasta Özelleştirme</h3>
+        <button onclick="closeCakeModal()" class="w-8 h-8 rounded-full bg-black/10 font-bold">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">Pasta Boyutu</label>
+        <select id="cake-variant-select" class="w-full px-3 py-2.5 rounded-xl border border-[#D4A359]/40 bg-white text-xs font-bold"></select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">Pasta İçeriği</label>
+        <select id="cake-flavor-select" class="w-full px-3 py-2.5 rounded-xl border border-[#D4A359]/40 bg-white text-xs">
+          <option value="Çikolatalı & Krokanlı">Çikolatalı & Krokanlı</option>
+          <option value="Antep Fıstıklı & Çikolatalı">Antep Fıstıklı & Çikolatalı</option>
+          <option value="Çilekli & Vanilyalı">Çilekli & Vanilyalı</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1">Pasta Üzerine Yazılacak Not (Ücretsiz)</label>
+        <input id="cake-note-input" type="text" maxlength="60" placeholder="Örn: İyi ki Doğdun Ahmet!" class="w-full px-3 py-2.5 rounded-xl border border-[#D4A359]/40 bg-white text-xs" />
+      </div>
+      <button onclick="confirmAddCustomCake()" class="w-full py-3 rounded-2xl caramel-btn font-bold text-sm">Sepete Ekle</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: COUPONS LIST ==================== -->
+  <div id="coupons-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#FAF6F0] w-full max-w-md rounded-3xl p-5 space-y-4 shadow-2xl">
+      <div class="flex justify-between items-center border-b border-[#D4A359]/25 pb-2.5">
+        <h3 id="modal-coupons-title" class="font-serif-luxury text-lg font-bold">🎟️ Aktif Kuponlarım</h3>
+        <button onclick="closeCouponsModal()" class="w-8 h-8 rounded-full bg-black/10 font-bold">✕</button>
+      </div>
+      <div id="coupons-list-container" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SMART REVIEW SHIELD ==================== -->
+  <div id="review-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#FAF6F0] w-full max-w-md rounded-3xl p-5 space-y-4 shadow-2xl text-center">
+      <h3 id="rev-title" class="font-serif-luxury text-xl font-bold">Deneyiminiz Nasıldı?</h3>
+      <p id="rev-sub" class="text-xs text-[#78665A]">Puanınız bizim için çok değerli!</p>
+
+      <div class="flex justify-center gap-2 text-3xl py-2" id="star-buttons">
+        <button onclick="selectRating(1)" class="hover:scale-110 transition">⭐</button>
+        <button onclick="selectRating(2)" class="hover:scale-110 transition">⭐</button>
+        <button onclick="selectRating(3)" class="hover:scale-110 transition">⭐</button>
+        <button onclick="selectRating(4)" class="hover:scale-110 transition">⭐</button>
+        <button onclick="selectRating(5)" class="hover:scale-110 transition">⭐</button>
+      </div>
+
+      <!-- Low Rating Private Form (1-3 Stars) -->
+      <div id="low-rating-form" class="hidden space-y-3 text-left bg-white p-4 rounded-2xl border border-rose-200">
+        <p id="rev-low-title" class="text-xs font-bold text-rose-700">Üzgünüz! Telafi Etmek İsteriz</p>
+        <p id="rev-low-sub" class="text-[11px] text-[#78665A]">Notunuz doğrudan şube yöneticisine iletilecektir.</p>
+        <textarea id="rev-complaint-text" rows="3" class="w-full p-2.5 rounded-xl border border-rose-200 text-xs" placeholder="Yaşadığınız sorunu kısaca yazın..."></textarea>
+        <button onclick="submitPrivateComplaint()" id="rev-send-btn" class="w-full py-2.5 rounded-xl bg-[#23120B] text-white text-xs font-bold">
+          Yöneticiye İlet & Hediye Kodu Al
+        </button>
+      </div>
+
+      <button onclick="closeReviewModal()" class="text-xs text-[#78665A] underline">Kapat</button>
+    </div>
+  </div>
+
+  <!-- Scripts: تحميل الملفات الخارجية فقط عند العمل على خادم حقيقي لتجنب أخطاء blob: -->
+  <script>
+    if (window.location.protocol !== "blob:") {
+      ["./style.css", "./menu-data.js", "./app.js"].forEach(href => {
+        if (href.endsWith(".css")) {
+          const l = document.createElement("link");
+          l.rel = "stylesheet";
+          l.href = href;
+          document.head.appendChild(l);
+        } else {
+          const s = document.createElement("script");
+          s.src = href;
+          s.async = false;
+          document.head.appendChild(s);
+        }
+      });
+    }
+  </script>
+  <script>
+    // ضمان توفر البيانات والمحرك الأساسي حتى في بيئة المعاينة المعزولة (blob) أو عند تأخر تحميل الملفات الخارجية
+    window.EKLERCIM_DATA = window.EKLERCIM_DATA || {
+      branchInfo: {
+        name: "Eklercim Pasta & Cafe",
+        branch: "Karabük 100. Yıl Şubesi",
+        hours: "07:00 - 02:00",
+        lat: 41.2136,
+        lng: 32.6562,
+        googleMapsReviewUrl: "https://www.google.com/maps/search/?api=1&query=Eklercim+Karabuk+100+Yil",
+        directDiscountRate: 0.15
+      },
+      coupons: [
+        {
+          code: "YUZUNCUYIL15",
+          discountPercent: 15,
+          title: { tr: "%15 Doğrudan Sipariş İndirimi", ar: "خصم 15% للطلب المباشر", en: "15% Direct Order Discount" },
+          desc: { tr: "Yemeksepeti komisyonu yerine doğrudan size özel otomatik indirim.", ar: "خصم تلقائي لك بدلاً من عمولات تطبيقات التوصيل.", en: "Automatic direct discount instead of delivery app commissions." }
+        },
+        {
+          code: "OGRENCI20",
+          discountPercent: 20,
+          title: { tr: "100. Yıl Öğrenci Kahve + Ekler", ar: "عرض طلاب 100. Yıl (قهوة + إكلير)", en: "100. Yıl Student Coffee + Eclair" },
+          desc: { tr: "250 TL üzeri yurt ve mahalle siparişlerinde geçerli ekstra avantaj.", ar: "ميزة إضافية للطلبات فوق 250 ليرة في الحي والسكنات.", en: "Extra perk on neighborhood & dorm orders over 250 TL." }
+        }
+      ],
+      categories: [
+        { id: "all", label: { tr: "Tümü", ar: "الكل", en: "All" }, icon: "✨" },
+        { id: "ekler", label: { tr: "Ekler Çeşitleri", ar: "أنواع الإكلير", en: "Eclairs" }, icon: "🍫" },
+        { id: "sutlu", label: { tr: "Sütlü & Kaşık", ar: "حلويات الملعقة", en: "Milk Desserts" }, icon: "🍮" },
+        { id: "pasta", label: { tr: "Pasta & Cheesecake", ar: "كيك وتشيز كيك", en: "Cakes" }, icon: "🎂" },
+        { id: "kahvalti", label: { tr: "Kahvaltı & Börek", ar: "فطور ومعجنات", en: "Breakfast" }, icon: "🥐" },
+        { id: "icecek", label: { tr: "Kahve & İçecek", ar: "قهوة ومشروبات", en: "Drinks" }, icon: "☕" }
+      ],
+      menuItems: [
+        {
+          id: "ekler-klasik", category: "ekler", freshToday: true,
+          image: "https://images.unsplash.com/photo-1612203985729-70726954388c?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Klasik Çikolatalı Ekler", ar: "إكلير الشوكولاتة الكلاسيكي", en: "Classic Chocolate Eclair" },
+          desc: { tr: "Günlük taze pastacı kreması ve Belçika sütlü çikolata sosu ile.", ar: "كريمة باتيسيري طازجة يومياً مغطاة بالشوكولاتة البلجيكية.", en: "Daily fresh pastry cream glazed with Belgian milk chocolate." },
+          variants: [
+            { label: { tr: "250 gr (4-5 Adet)", ar: "250 غرام (4-5 قطع)", en: "250g (4-5 pcs)" }, price: 145 },
+            { label: { tr: "500 gr (8-10 Adet)", ar: "500 غرام (8-10 قطع)", en: "500g (8-10 pcs)" }, price: 275 },
+            { label: { tr: "1 Kg Kutu (18-20 Adet)", ar: "علبة 1 كيلو (18-20 قطعة)", en: "1 Kg Box (18-20 pcs)" }, price: 520 }
+          ]
+        },
+        {
+          id: "ekler-antep", category: "ekler", freshToday: true,
+          image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Antep Fıstıklı Özel Ekler", ar: "إكلير الفستق الحلبي الفاخر", en: "Pistachio Signature Eclair" },
+          desc: { tr: "Boz Antep fıstığı kreması ve kavrulmuş fıstık parçacıklarıyla.", ar: "محشو بكريمة الفستق الحلبي الفاخر ومزين بالفستق المحمص.", en: "Filled with rich Antep pistachio cream and roasted pistachio." },
+          variants: [
+            { label: { tr: "250 gr", ar: "250 غرام", en: "250g" }, price: 175 },
+            { label: { tr: "500 gr", ar: "500 غرام", en: "500g" }, price: 330 },
+            { label: { tr: "1 Kg Kutu", ar: "علبة 1 كيلو", en: "1 Kg Box" }, price: 630 }
+          ]
+        },
+        {
+          id: "ekler-lotus", category: "ekler", freshToday: true,
+          image: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Lotus Biscoff & Karamel Ekler", ar: "إكلير لوتس وكراميل", en: "Lotus Biscoff & Caramel Eclair" },
+          desc: { tr: "Karamelize Lotus bisküvi kreması ve çıtır bisküvi kırıntıları.", ar: "كريمة بسكويت اللوتس المكرملة مع قطع البسكويت المقرمشة.", en: "Caramelized Lotus Biscoff cream with crunchy biscuit crumble." },
+          variants: [
+            { label: { tr: "250 gr", ar: "250 غرام", en: "250g" }, price: 165 },
+            { label: { tr: "500 gr", ar: "500 غرام", en: "500g" }, price: 310 }
+          ]
+        },
+        {
+          id: "magnolia-cilek", category: "sutlu", freshToday: true,
+          image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Çilekli Magnolia", ar: "ماغنوليا الفراولة الطازجة", en: "Fresh Strawberry Magnolia" },
+          desc: { tr: "Özel ipeksi krema, taze dağ çilekleri ve yulaflı bisküvi katmanları.", ar: "كريمة حريرية خاصة مع شرائح الفراولة الطازجة وبسكويت الشوفان.", en: "Silky pastry cream layered with fresh strawberries and biscuit crumbs." },
+          variants: [{ label: { tr: "Tek Porsiyon Kase", ar: "كوب فردي", en: "Single Cup" }, price: 135 }]
+        },
+        {
+          id: "san-sebastian", category: "pasta", freshToday: true,
+          image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "San Sebastian Cheesecake", ar: "تشيز كيك سان سيباستيان", en: "San Sebastian Cheesecake" },
+          desc: { tr: "Akışkan iç dokusu ve yanında sıcak Belçika çikolata sosu ile servis edilir.", ar: "قوام كريمي ذائب يُقدم مع صوص الشوكولاتة البلجيكية الساخنة.", en: "Creamy burnt Basque cheesecake served with warm Belgian chocolate." },
+          variants: [{ label: { tr: "1 Dilim (Çikolata Soslu)", ar: "قطعة واحدة مع صوص", en: "1 Slice w/ Chocolate" }, price: 165 }]
+        },
+        {
+          id: "dogum-gunu-pasta", category: "pasta", freshToday: true, isCustomCake: true,
+          image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Özel Doğum Günü Pastası (Yazılı)", ar: "قالب كيك أعياد الميلاد (مع كتابة)", en: "Custom Birthday Cake (Personalized)" },
+          desc: { tr: "Üzerine ücretsiz isim/not yazılır, mum ve maytap hediyeli teslim edilir.", ar: "كتابة عبارة تهنئة مجاناً على الكيك مع شموع هدية.", en: "Free custom message written on cake + complimentary candles." },
+          variants: [
+            { label: { tr: "No:0 (4-6 Kişilik)", ar: "حجم وسط (4-6 أشخاص)", en: "Medium (4-6 Pax)" }, price: 460 },
+            { label: { tr: "No:1 (8-10 Kişilik)", ar: "حجم كبير (8-10 أشخاص)", en: "Large (8-10 Pax)" }, price: 620 }
+          ]
+        },
+        {
+          id: "su-boregi", category: "kahvalti", freshToday: true,
+          image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Sıcak Peynirli Su Böreği", ar: "بوراك تركي ساخن بالجبن", en: "Warm Cheese Su Böreği" },
+          desc: { tr: "Sabah 07:00'den itibaren fırından taze çıkan tereyağlı su böreği.", ar: "يُخبز طازجاً بالزبدة الطبيعية ابتداءً من الساعة 07:00 صباحاً.", en: "Freshly baked every morning from 07:00 with butter and white cheese." },
+          variants: [
+            { label: { tr: "1 Porsiyon", ar: "1 صحن", en: "1 Portion" }, price: 115 },
+            { label: { tr: "500 gr", ar: "500 غرام", en: "500g" }, price: 210 }
+          ]
+        },
+        {
+          id: "turk-kahvesi", category: "icecek", freshToday: false,
+          image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Közde Türk Kahvesi (Ekler İkramlı)", ar: "قهوة تركية على الجمر (مع قطعة إكلير)", en: "Turkish Coffee (w/ Mini Eclair)" },
+          desc: { tr: "Yanında 1 adet mini klasik ekler ikramı ile servis edilir.", ar: "تُقدم مع قطعة ميني إكلير ضيافة مجانية.", en: "Served with 1 complimentary mini classic eclair." },
+          variants: [{ label: { tr: "Tek Fincan", ar: "فنجان واحد", en: "Single Cup" }, price: 75 }]
+        }
+      ],
+      i18n: {
+        tr: {
+          subtitle: "Karabük 100. Yıl • 07:00 - 02:00", couponsBtn: "Kuponlarım", directBadge: "%15 Web İndirimi Aktif",
+          promoTitle: "Yemeksepeti'ne Komisyon Yok, Size %15 İndirim Var!", promoSub: "100. Yıl içi hızlı teslimat • 5 Al 1 Bedava QR Sadakat Kartı",
+          tabMenu: "Menü", tabLoyalty: "Sadakat QR", tabOrders: "Siparişlerim", tabAccount: "Hesabım",
+          freshBadge: "Bugün Taze 🔥", addBtn: "Ekle", cartView: "Sepeti Gör", cartTitle: "Sipariş Sepetim",
+          orderTypeLabel: "Teslimat Şekli", addressLabel: "Teslimat Adresi", addressPlaceholder: "Örn: 100. Yıl Mah. 1005. Cad. No:12 Daire:4",
+          phoneLabel: "Telefon veya E-posta", nameLabel: "Ad Soyad", paymentLabel: "Ödeme Yöntemi",
+          useRewardCheck: "1 Bedava Ekler/Kahve Hakkımı Kullan", subtotal: "Ara Toplam", webDiscount: "Doğrudan Sipariş İndirimi (%15)",
+          total: "Ödenecek Tutar", submitOrder: "Siparişi Onayla (Komisyonsuz)", loyaltyTitle: "5 Al, 6.'sı Bedava!",
+          loyaltyDesc: "Siparişiniz teslim edildiğinde damganız otomatik eklenir. Hediyelerinizi biriktirip dilediğiniz zaman kullanabilirsiniz.",
+          earnedGifts: "Biriken Bedava Hakkınız", useGiftNow: "1 Hediye Kullan", geoBtn: "Yakınlık Bildirimini Aç (100. Yıl)",
+          geoActive: "Konum Takibi Aktif • Şubeye yaklaşınca hatırlatılır", accountTitle: "Müşteri Hesabım",
+          accountSub: "Bilgilerinizi kaydedin, sonraki siparişlerinizde adresiniz otomatik dolsun.", saveAccountBtn: "Bilgilerimi Kaydet",
+          ordersEmpty: "Henüz aktif siparişiniz bulunmuyor.", confirmReceivedBtn: "Siparişi Teslim Aldım (+1 Damga)"
+        },
+        ar: {
+          subtitle: "كارابوك 100. Yıl • 07:00 - 02:00", couponsBtn: "كوبوناتي", directBadge: "خصم 15% للطلب المباشر",
+          promoTitle: "بدون عمولة التطبيقات.. وفّر 15% مباشرة!", promoSub: "توصيل سريع داخل حي 100. Yıl • اشترِ 5 واحصل على 6 مجاناً",
+          tabMenu: "المنيو", tabLoyalty: "بطاقة الولاء", tabOrders: "طلباتي", tabAccount: "حسابي",
+          freshBadge: "طازج اليوم 🔥", addBtn: "أضف", cartView: "عرض السلة", cartTitle: "سلة الطلبات",
+          orderTypeLabel: "طريقة الاستلام", addressLabel: "عنوان التوصيل التفصيلي", addressPlaceholder: "مثال: حي 100. Yıl، شارع 1005، بناء 12",
+          phoneLabel: "رقم الهاتف أو Gmail", nameLabel: "الاسم الكامل", paymentLabel: "طريقة الدفع",
+          useRewardCheck: "استخدام 1 هدية مجانية من رصيدي", subtotal: "المجموع الفرعي", webDiscount: "خصم الطلب المباشر (15%)",
+          total: "الإجمالي النهائي", submitOrder: "تأكيد الطلب المباشر", loyaltyTitle: "اشترِ 5، واحصل على الـ 6 مجاناً!",
+          loyaltyDesc: "يُضاف الختم تلقائياً عند استلام طلبك. يمكنك تجميع الهدايا واستخدامها وقتما تشاء.",
+          earnedGifts: "رصيد الهدايا المجانية", useGiftNow: "استخدم 1 هدية الآن", geoBtn: "تفعيل تنبيه الاقتراب من المحل",
+          geoActive: "التنبيه الجغرافي مفعل • سنرحب بك عند اقترابك", accountTitle: "حسابي الشخصي",
+          accountSub: "احفظ بياناتك وعنوانك ليتم تعبئته تلقائياً في كل طلب.", saveAccountBtn: "حفظ البيانات",
+          ordersEmpty: "لا توجد طلبات مسجلة حالياً.", confirmReceivedBtn: "تأكيد استلام الطلب (+1 ختم)"
+        },
+        en: {
+          subtitle: "Karabük 100. Yıl • 07:00 - 02:00", couponsBtn: "My Coupons", directBadge: "15% Direct Web Discount",
+          promoTitle: "Skip Delivery App Fees & Save 15% Instantly!", promoSub: "Fast delivery in 100. Yıl • Buy 5 Get 6th Free QR Card",
+          tabMenu: "Menu", tabLoyalty: "Loyalty QR", tabOrders: "My Orders", tabAccount: "Account",
+          freshBadge: "Fresh Today 🔥", addBtn: "Add", cartView: "View Cart", cartTitle: "Your Order Cart",
+          orderTypeLabel: "Delivery Method", addressLabel: "Full Delivery Address", addressPlaceholder: "e.g. 100. Yıl Mah. 1005. Cad. No:12",
+          phoneLabel: "Phone or Gmail", nameLabel: "Full Name", paymentLabel: "Payment Method",
+          useRewardCheck: "Redeem 1 Free Eclair/Coffee Gift", subtotal: "Subtotal", webDiscount: "Direct Order Discount (15%)",
+          total: "Total Amount", submitOrder: "Confirm Direct Order", loyaltyTitle: "Buy 5, Get the 6th Free!",
+          loyaltyDesc: "Stamps are added automatically upon order delivery. Accumulate gifts and redeem anytime.",
+          earnedGifts: "Available Free Gifts", useGiftNow: "Redeem 1 Gift Now", geoBtn: "Enable Store Proximity Reminder",
+          geoActive: "Proximity Alert Active • We'll greet you nearby", accountTitle: "Customer Account",
+          accountSub: "Save your contact info and address for 1-click future orders.", saveAccountBtn: "Save Details",
+          ordersEmpty: "You have no orders yet.", confirmReceivedBtn: "Confirm Order Received (+1 Stamp)"
+        }
+      }
+    };
+
+    window.EklercimCore = window.EklercimCore || (function () {
+      const STORAGE_KEY = "eklercim_100yil_shared_state_v2";
+      const CUSTOMER_KEY = "eklercim_100yil_customer_v2";
+      return {
+        escapeHTML: (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;"),
+        getCSRFToken: () => "local-csrf-" + Date.now(),
+        getCanonicalPrice: (itemId, variantIdx) => {
+          const item = window.EKLERCIM_DATA.menuItems.find(m => m.id === itemId);
+          return item && item.variants[variantIdx] ? Number(item.variants[variantIdx].price) || 0 : 0;
+        },
+        loadState: () => {
+          try {
+            const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+            if (p && p.loyalty) return p;
+          } catch (e) {}
+          return { orders: [], feedbacks: [], loyalty: { stamps: 2, freeRewards: 0, customerQrId: "EKL-100100" } };
+        },
+        saveState: async (st) => { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); },
+        syncFromCloud: async () => null,
+        loadCustomer: () => { try { return JSON.parse(localStorage.getItem(CUSTOMER_KEY)) || {}; } catch (e) { return {}; } },
+        saveCustomer: (prof) => { localStorage.setItem(CUSTOMER_KEY, JSON.stringify(prof)); return prof; },
+        getDistanceMeters: (lat1, lon1, lat2, lon2) => {
+          const R = 6371e3, p1 = lat1 * Math.PI / 180, p2 = lat2 * Math.PI / 180;
+          const dp = (lat2 - lat1) * Math.PI / 180, dl = (lon2 - lon1) * Math.PI / 180;
+          const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+          return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+        }
+      };
+    })();
+
+    const { branchInfo, categories, menuItems, coupons, i18n } = window.EKLERCIM_DATA;
+    const Core = window.EklercimCore;
+
+    let currentLang = "tr";
+    let activeCategory = "all";
+    let cart = [];
+    let orderType = "delivery";
+    let reviewOrderId = null;
+    let selectedStars = 0;
+
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      const txt = document.getElementById("toast-msg");
+      txt.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 3200);
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      const isAr = lang === "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+      document.body.dir = isAr ? "rtl" : "ltr";
+
+      ["tr", "ar", "en"].forEach(l => {
+        const btn = document.getElementById("lang-" + l);
+        btn.className = l === lang
+          ? "px-2 py-1 rounded-lg bg-[#23120B] text-white transition"
+          : "px-2 py-1 rounded-lg text-[#23120B] transition";
+      });
+
+      const t = i18n[lang];
+      document.getElementById("hdr-subtitle").textContent = t.subtitle;
+      document.getElementById("hdr-coupons-btn").textContent = t.couponsBtn;
+      document.getElementById("promo-badge").textContent = t.directBadge;
+      document.getElementById("promo-title").textContent = t.promoTitle;
+      document.getElementById("promo-sub").textContent = t.promoSub;
+      document.getElementById("nav-txt-menu").textContent = t.tabMenu;
+      document.getElementById("nav-txt-loyalty").textContent = t.tabLoyalty;
+      document.getElementById("nav-txt-orders").textContent = t.tabOrders;
+      document.getElementById("nav-txt-account").textContent = t.tabAccount;
+      document.getElementById("cart-bar-label").textContent = t.cartView;
+      document.getElementById("modal-cart-title").textContent = t.cartTitle;
+      document.getElementById("lbl-order-type").textContent = t.orderTypeLabel;
+      document.getElementById("chk-name-lbl").textContent = t.nameLabel + " *";
+      document.getElementById("chk-contact-lbl").textContent = t.phoneLabel + " *";
+      document.getElementById("chk-address-lbl").textContent = t.addressLabel + " *";
+      document.getElementById("chk-address").placeholder = t.addressPlaceholder;
+      document.getElementById("chk-pay-lbl").textContent = t.paymentLabel;
+      document.getElementById("chk-use-gift-lbl").textContent = t.useRewardCheck;
+      document.getElementById("sum-sub-lbl").textContent = t.subtotal;
+      document.getElementById("sum-disc-lbl").textContent = t.webDiscount;
+      document.getElementById("sum-tot-lbl").textContent = t.total;
+      document.getElementById("btn-submit-order").textContent = t.submitOrder;
+      document.getElementById("loy-title").textContent = t.loyaltyTitle;
+      document.getElementById("loy-desc").textContent = t.loyaltyDesc;
+      document.getElementById("loy-gifts-label").textContent = t.earnedGifts;
+      document.getElementById("loy-redeem-btn").textContent = t.useGiftNow;
+      document.getElementById("geo-btn-text").textContent = t.geoBtn;
+      document.getElementById("acc-title").textContent = t.accountTitle;
+      document.getElementById("acc-sub").textContent = t.accountSub;
+      document.getElementById("acc-name-lbl").textContent = t.nameLabel;
+      document.getElementById("acc-contact-lbl").textContent = t.phoneLabel;
+      document.getElementById("acc-address-lbl").textContent = t.addressLabel;
+      document.getElementById("acc-save-btn").textContent = t.saveAccountBtn;
+      document.getElementById("ord-page-title").textContent = t.tabOrders;
+
+      renderCategories();
+      renderMenu();
+      renderLoyalty();
+      renderOrders();
+    }
+
+    function switchTab(tab) {
+      ["menu", "loyalty", "orders", "account"].forEach(name => {
+        document.getElementById("view-" + name).classList.toggle("hidden", name !== tab);
+        const navBtn = document.getElementById("nav-" + name);
+        navBtn.className = name === tab
+          ? "flex flex-col items-center gap-0.5 py-1 rounded-xl text-[#C86D11] font-bold"
+          : "flex flex-col items-center gap-0.5 py-1 rounded-xl text-[#78665A] font-medium";
+      });
+
+      if (tab === "loyalty") renderLoyalty();
+      if (tab === "orders") renderOrders();
+      if (tab === "account") populateAccountFields();
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("category-bar");
+      bar.innerHTML = categories.map(cat => {
+        const active = cat.id === activeCategory;
+        return `
+          <button onclick="selectCategory('${cat.id}')" class="shrink-0 px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 transition ${
+            active
+              ? "bg-[#23120B] text-[#FAF6F0] shadow-md"
+              : "bg-white text-[#23120B] border border-[#D4A359]/30"
+          }">
+            <span>${cat.icon}</span>
+            <span>${Core.escapeHTML(cat.label[currentLang])}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(id) {
+      activeCategory = id;
+      renderCategories();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const t = i18n[currentLang];
+      const grid = document.getElementById("menu-grid");
+      const filtered = activeCategory === "all"
+        ? menuItems
+        : menuItems.filter(m => m.category === activeCategory);
+
+      grid.innerHTML = filtered.map(item => {
+        const basePrice = item.variants[0].price;
+        const appPrice = Math.round(basePrice / (1 - branchInfo.directDiscountRate));
+        const name = Core.escapeHTML(item.name[currentLang]);
+        const desc = Core.escapeHTML(item.desc[currentLang]);
+
+        const variantsHtml = item.variants.map((v, idx) => `
+          <option value="${idx}">${Core.escapeHTML(v.label[currentLang])} - ${v.price} ₺</option>
+        `).join("");
+
+        return `
+          <div class="pastry-card rounded-3xl p-3.5 flex gap-3.5 items-center">
+            <div class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0">
+              <img src="${item.image}" alt="${name}" onerror="handleImgError(this, '${name}')"
+                   class="w-full h-full object-cover rounded-2xl shadow-sm" />
+              ${item.freshToday ? `<span class="absolute top-1.5 left-1.5 bg-[#23120B]/90 text-[#F3E5AB] text-[10px] font-bold px-2 py-0.5 rounded-full">${t.freshBadge}</span>` : ""}
+            </div>
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <h3 class="font-bold text-sm sm:text-base text-[#23120B] leading-snug">${name}</h3>
+              <p class="text-[11px] text-[#78665A] line-clamp-2 leading-relaxed">${desc}</p>
+              
+              <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+                <select id="var-${item.id}" onchange="updateCardPrice('${item.id}')" class="text-[11px] font-bold bg-[#FAF6F0] border border-[#D4A359]/40 rounded-xl px-2 py-1.5 max-w-[145px]">
+                  ${variantsHtml}
+                </select>
+                <div class="flex items-center gap-2">
+                  <div class="text-right">
+                    <span id="old-price-${item.id}" class="block text-[10px] line-through text-rose-500/80">${appPrice} ₺</span>
+                    <span id="price-${item.id}" class="text-sm font-extrabold text-[#C86D11]">${basePrice} ₺</span>
+                  </div>
+                  <button onclick="handleAddClick('${item.id}')" class="caramel-btn px-3.5 py-2 rounded-xl text-xs font-extrabold">
+                    + ${t.addBtn}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateCardPrice(itemId) {
+      const item = menuItems.find(m => m.id === itemId);
+      const idx = Number(document.getElementById("var-" + itemId).value) || 0;
+      const price = item.variants[idx].price;
+      const appPrice = Math.round(price / (1 - branchInfo.directDiscountRate));
+      document.getElementById("price-" + itemId).textContent = price + " ₺";
+      document.getElementById("old-price-" + itemId).textContent = appPrice + " ₺";
+    }
+
+    function handleAddClick(itemId) {
+      const item = menuItems.find(m => m.id === itemId);
+      const variantIdx = Number(document.getElementById("var-" + itemId).value) || 0;
+
+      if (item.isCustomCake) {
+        const sel = document.getElementById("cake-variant-select");
+        sel.innerHTML = item.variants.map((v, i) => `<option value="${i}" ${i === variantIdx ? "selected" : ""}>${Core.escapeHTML(v.label[currentLang])} - ${v.price} ₺</option>`).join("");
+        document.getElementById("cake-note-input").value = "";
+        document.getElementById("cake-modal").classList.remove("hidden");
+        return;
+      }
+
+      addToCart(itemId, variantIdx, "");
+    }
+
+    function closeCakeModal() {
+      document.getElementById("cake-modal").classList.add("hidden");
+    }
+
+    function confirmAddCustomCake() {
+      const variantIdx = Number(document.getElementById("cake-variant-select").value) || 0;
+      const flavor = document.getElementById("cake-flavor-select").value;
+      const note = document.getElementById("cake-note-input").value.trim();
+      const extraNote = flavor + (note ? ` | Not: ${note}` : "");
+      addToCart("dogum-gunu-pasta", variantIdx, extraNote);
+      closeCakeModal();
+    }
+
+    function addToCart(itemId, variantIdx, extraNote) {
+      const existing = cart.find(c => c.itemId === itemId && c.variantIdx === variantIdx && c.extraNote === extraNote);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ itemId, variantIdx, qty: 1, extraNote });
+      }
+      updateCartBar();
+      showToast("✅ " + (currentLang === "ar" ? "تمت الإضافة للسلة" : "Sepete eklendi"));
+    }
+
+    function updateCartBar() {
+      const bar = document.getElementById("floating-cart-bar");
+      const totalQty = cart.reduce((s, c) => s + c.qty, 0);
+      if (totalQty === 0) {
+        bar.classList.add("hidden");
+        return;
+      }
+      const rawSum = cart.reduce((s, c) => s + Core.getCanonicalPrice(c.itemId, c.variantIdx) * c.qty, 0);
+      const discounted = Math.round(rawSum * (1 - branchInfo.directDiscountRate));
+      document.getElementById("cart-badge-count").textContent = totalQty;
+      document.getElementById("cart-bar-total").textContent = discounted + " ₺";
+      bar.classList.remove("hidden");
+    }
+
+    function openCartModal() {
+      const prof = Core.loadCustomer();
+      if (prof.name) document.getElementById("chk-name").value = prof.name;
+      if (prof.contact) document.getElementById("chk-contact").value = prof.contact;
+      if (prof.address) document.getElementById("chk-address").value = prof.address;
+
+      const state = Core.loadState();
+      const giftBox = document.getElementById("use-gift-box");
+      if (state.loyalty.freeRewards > 0) {
+        giftBox.classList.remove("hidden");
+      } else {
+        giftBox.classList.add("hidden");
+        document.getElementById("chk-use-gift").checked = false;
+      }
+
+      renderCartItems();
+      renderCartSummary();
+      document.getElementById("cart-modal").classList.remove("hidden");
+    }
+
+    function closeCartModal() {
+      document.getElementById("cart-modal").classList.add("hidden");
+    }
+
+    function setOrderType(type) {
+      orderType = type;
+      ["delivery", "pickup", "table"].forEach(t => {
+        const btn = document.getElementById("btn-type-" + t);
+        btn.className = t === type
+          ? "py-2.5 px-2 rounded-xl bg-[#23120B] text-white"
+          : "py-2.5 px-2 rounded-xl bg-white border border-[#D4A359]/40";
+      });
+      document.getElementById("chk-address-wrap").classList.toggle("hidden", type !== "delivery");
+      document.getElementById("chk-table-wrap").classList.toggle("hidden", type !== "table");
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById("cart-items-container");
+      container.innerHTML = cart.map((c, idx) => {
+        const item = menuItems.find(m => m.id === c.itemId);
+        const variant = item.variants[c.variantIdx];
+        const unitPrice = Core.getCanonicalPrice(c.itemId, c.variantIdx);
+        return `
+          <div class="bg-white p-3 rounded-2xl border border-[#D4A359]/25 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-bold text-xs text-[#23120B] truncate">${Core.escapeHTML(item.name[currentLang])}</p>
+              <p class="text-[11px] text-[#78665A]">${Core.escapeHTML(variant.label[currentLang])} • ${unitPrice} ₺</p>
+              ${c.extraNote ? `<p class="text-[10px] text-[#C86D11] font-semibold mt-0.5">${Core.escapeHTML(c.extraNote)}</p>` : ""}
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-[#FAF6F0] font-bold">-</button>
+              <span class="text-xs font-extrabold w-4 text-center">${c.qty}</span>
+              <button onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-[#23120B] text-white font-bold">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartBar();
+      if (cart.length === 0) {
+        closeCartModal();
+        return;
+      }
+      renderCartItems();
+      renderCartSummary();
+    }
+
+    function renderCartSummary() {
+      const subtotal = cart.reduce((s, c) => s + Core.getCanonicalPrice(c.itemId, c.variantIdx) * c.qty, 0);
+      const discount = Math.round(subtotal * branchInfo.directDiscountRate);
+      const useGift = document.getElementById("chk-use-gift").checked;
+      const giftDeduction = useGift ? Math.min(95, subtotal - discount) : 0;
+      const total = Math.max(0, subtotal - discount - giftDeduction);
+
+      document.getElementById("sum-sub-val").textContent = subtotal + " ₺";
+      document.getElementById("sum-disc-val").textContent = "-" + discount + " ₺";
+      document.getElementById("sum-gift-row").classList.toggle("hidden", !useGift);
+      document.getElementById("sum-gift-val").textContent = "-" + giftDeduction + " ₺";
+      document.getElementById("sum-tot-val").textContent = total + " ₺";
+    }
+
+    async function submitCustomerOrder() {
+      if (cart.length === 0) return;
+      const name = document.getElementById("chk-name").value.trim();
+      const contact = document.getElementById("chk-contact").value.trim();
+      const address = document.getElementById("chk-address").value.trim();
+      const tableNo = document.getElementById("chk-table").value.trim();
+      const payment = document.getElementById("chk-payment").value;
+
+      if (!name || !contact) {
+        showToast("⚠️ Lütfen adınızı ve telefon/e-posta bilginizi girin.");
+        return;
+      }
+      if (orderType === "delivery" && !address) {
+        showToast("⚠️ Lütfen teslimat adresini yazın.");
+        return;
+      }
+      if (orderType === "table" && !tableNo) {
+        showToast("⚠️ Lütfen masa numaranızı girin.");
+        return;
+      }
+
+      // حفظ بيانات العميل تلقائياً للطلبات القادمة
+      Core.saveCustomer({ name, contact, address: address || Core.loadCustomer().address });
+
+      const subtotal = cart.reduce((s, c) => s + Core.getCanonicalPrice(c.itemId, c.variantIdx) * c.qty, 0);
+      const discount = Math.round(subtotal * branchInfo.directDiscountRate);
+      const state = Core.loadState();
+      const useGift = document.getElementById("chk-use-gift").checked && state.loyalty.freeRewards > 0;
+      const giftDeduction = useGift ? Math.min(95, subtotal - discount) : 0;
+      const finalTotal = Math.max(0, subtotal - discount - giftDeduction);
+
+      if (useGift) {
+        state.loyalty.freeRewards -= 1;
+      }
+
+      const orderItems = cart.map(c => {
+        const item = menuItems.find(m => m.id === c.itemId);
+        return {
+          title: item.name.tr,
+          variant: item.variants[c.variantIdx].label.tr,
+          qty: c.qty,
+          unitPrice: Core.getCanonicalPrice(c.itemId, c.variantIdx),
+          extraNote: c.extraNote
+        };
+      });
+
+      const locationLabel =
+        orderType === "delivery" ? `Adrese Teslim: ${address}` :
+        orderType === "table" ? `Masa No: ${tableNo}` : "Gel-Al (Şubeden Teslim)";
+
+      const newOrder = {
+        id: "ORD-" + Math.floor(1000 + Math.random() * 9000),
+        csrf: Core.getCSRFToken(),
+        customerName: name,
+        customerContact: contact,
+        orderType,
+        location: locationLabel,
+        payment,
+        items: orderItems,
+        subtotal,
+        savedCommission: Math.round(subtotal * 0.30), // التوفير الفعلي من عمولة 30%
+        total: finalTotal,
+        usedGift: useGift,
+        status: "preparing", // preparing -> onway -> delivered
+        stampAwarded: false, // يُضاف الختم فقط عند التسليم!
+        rated: false,
+        createdAt: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
+      };
+
+      state.orders.unshift(newOrder);
+      await Core.saveState(state);
+
+      cart = [];
+      updateCartBar();
+      closeCartModal();
+      showToast("🎉 Siparişiniz şubeye iletildi! Teslim alınca damganız eklenecek.");
+      switchTab("orders");
+    }
+
+    // ==================== LOYALTY & GEOFENCING ====================
+    function renderLoyalty() {
+      const state = Core.loadState();
+      const { stamps, freeRewards, customerQrId } = state.loyalty;
+
+      document.getElementById("loy-count-text").textContent = `${stamps} / 5`;
+      document.getElementById("loy-gifts-count").textContent = `${freeRewards} Bedava`;
+      document.getElementById("loy-redeem-btn").disabled = freeRewards <= 0;
+
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(customerQrId)}`;
+      document.getElementById("loyalty-qr-img").src = qrUrl;
+
+      const slots = document.getElementById("stamps-slots");
+      slots.innerHTML = Array.from({ length: 5 }, (_, i) => {
+        const filled = i < stamps;
+        return `
+          <div class="aspect-square rounded-2xl flex items-center justify-center text-xl font-bold border ${
+            filled
+              ? "bg-[#D4A359] text-[#23120B] border-[#F3E5AB] shadow-md"
+              : "bg-white/5 text-white/30 border-white/15"
+          }">
+            ${filled ? "🥐" : i + 1}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function redeemOneGiftToCart() {
+      const state = Core.loadState();
+      if (state.loyalty.freeRewards <= 0) return;
+      if (cart.length === 0) {
+        addToCart("turk-kahvesi", 0, "🎁 Sadakat Hediyesi");
+      }
+      openCartModal();
+      document.getElementById("chk-use-gift").checked = true;
+      renderCartSummary();
+    }
+
+    function enableProximityReminder() {
+      if (!navigator.geolocation) {
+        showToast("⚠️ Tarayıcınız konum özelliğini desteklemiyor.");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const dist = Core.getDistanceMeters(
+            pos.coords.latitude,
+            pos.coords.longitude,
+            branchInfo.lat,
+            branchInfo.lng
+          );
+          document.getElementById("geo-btn-text").textContent = i18n[currentLang].geoActive;
+          if (dist <= 600) {
+            showToast("🥐 Eklercim 100. Yıl şubesine çok yakınsınız! Taze ekler ve kahveye bekleriz.");
+          } else {
+            showToast(`📍 Konum aktif! Şubeye uzaklığınız: ${Math.round(dist)}m. Yaklaşınca hatırlatacağız.`);
+          }
+        },
+        () => showToast("⚠️ Konum izni verilmedi.")
+      );
+    }
+
+    // ==================== ORDERS & SMART REVIEW SHIELD ====================
+    function renderOrders() {
+      const t = i18n[currentLang];
+      const state = Core.loadState();
+      const list = document.getElementById("customer-orders-list");
+
+      if (state.orders.length === 0) {
+        list.innerHTML = `<div class="pastry-card rounded-3xl p-8 text-center text-xs text-[#78665A]">${t.ordersEmpty}</div>`;
+        return;
+      }
+
+      list.innerHTML = state.orders.map(ord => {
+        const statusBadge =
+          ord.status === "delivered"
+            ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">✅ Teslim Edildi</span>`
+            : ord.status === "onway"
+            ? `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">🛵 Yolda</span>`
+            : `<span class="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-[11px] font-bold">👨‍🍳 Hazırlanıyor</span>`;
+
+        const itemsSummary = ord.items.map(i => `${i.qty}x ${Core.escapeHTML(i.title)}`).join(", ");
+
+        return `
+          <div class="pastry-card rounded-3xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-xs text-[#23120B]">${Core.escapeHTML(ord.id)} • ${Core.escapeHTML(ord.createdAt)}</span>
+              ${statusBadge}
+            </div>
+            <p class="text-xs text-[#23120B] font-medium">${itemsSummary}</p>
+            <p class="text-[11px] text-[#78665A]">${Core.escapeHTML(ord.location)}</p>
+            <div class="flex items-center justify-between pt-2 border-t border-[#D4A359]/20">
+              <span class="font-extrabold text-sm text-[#C86D11]">${ord.total} ₺</span>
+              <div class="flex gap-2">
+                ${ord.status !== "delivered" ? `
+                  <button onclick="confirmCustomerReceived('${ord.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-bold">
+                    ${t.confirmReceivedBtn}
+                  </button>
+                ` : ""}
+                ${ord.status === "delivered" && !ord.rated ? `
+                  <button onclick="openReviewModal('${ord.id}')" class="px-3 py-1.5 rounded-xl bg-[#23120B] text-[#F3E5AB] text-[11px] font-bold">
+                    ⭐ Değerlendir
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function confirmCustomerReceived(orderId) {
+      const state = Core.loadState();
+      const ord = state.orders.find(o => o.id === orderId);
+      if (!ord) return;
+
+      ord.status = "delivered";
+      // إضافة الختم تلقائياً مرة واحدة فقط عند الاستلام
+      if (!ord.stampAwarded) {
+        ord.stampAwarded = true;
+        state.loyalty.stamps += 1;
+        if (state.loyalty.stamps >= 5) {
+          state.loyalty.stamps -= 5;
+          state.loyalty.freeRewards += 1;
+          showToast("🎉 Tebrikler! 5 damga tamamlandı ve 1 Bedava Hediye kazandınız!");
+        } else {
+          showToast(`✅ Sipariş teslim alındı! +1 Sadakat Damgası eklendi (${state.loyalty.stamps}/5).`);
+        }
+      }
+
+      await Core.saveState(state);
+      renderOrders();
+      renderLoyalty();
+      openReviewModal(orderId);
+    }
+
+    function openReviewModal(orderId) {
+      reviewOrderId = orderId;
+      selectedStars = 0;
+      document.getElementById("low-rating-form").classList.add("hidden");
+      document.getElementById("rev-complaint-text").value = "";
+      document.getElementById("review-modal").classList.remove("hidden");
+    }
+
+    function closeReviewModal() {
+      document.getElementById("review-modal").classList.add("hidden");
+    }
+
+    async function selectRating(stars) {
+      selectedStars = stars;
+      if (stars >= 4) {
+        const state = Core.loadState();
+        const ord = state.orders.find(o => o.id === reviewOrderId);
+        if (ord) ord.rated = true;
+        await Core.saveState(state);
+        closeReviewModal();
+        renderOrders();
+        showToast("⭐ Teşekkürler! Google Haritalar değerlendirme sayfasına yönlendiriliyorsunuz...");
+        window.open(branchInfo.googleMapsReviewUrl, "_blank", "noopener,noreferrer");
+      } else {
+        document.getElementById("low-rating-form").classList.remove("hidden");
+      }
+    }
+
+    async function submitPrivateComplaint() {
+      const note = document.getElementById("rev-complaint-text").value.trim();
+      if (!note) {
+        showToast("⚠️ Lütfen kısaca notunuzu yazın.");
+        return;
+      }
+      const state = Core.loadState();
+      const ord = state.orders.find(o => o.id === reviewOrderId);
+      if (ord) ord.rated = true;
+
+      state.feedbacks.unshift({
+        id: "FB-" + Math.floor(100 + Math.random() * 900),
+        orderId: reviewOrderId,
+        stars: selectedStars,
+        note,
+        createdAt: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
+      });
+
+      await Core.saveState(state);
+      closeReviewModal();
+      renderOrders();
+      showToast("🎁 Özür dileriz! Notunuz müdüre iletildi. Telafi Kodunuz: TELAFI20");
+    }
+
+    // ==================== COUPONS & ACCOUNT ====================
+    function openCouponsModal() {
+      const state = Core.loadState();
+      const container = document.getElementById("coupons-list-container");
+      let html = "";
+
+      if (state.loyalty.freeRewards > 0) {
+        html += `
+          <div class="bg-[#23120B] text-[#FAF6F0] p-4 rounded-2xl border border-[#D4A359] flex items-center justify-between">
+            <div>
+              <span class="text-[10px] text-[#D4A359] font-bold uppercase">Sadakat Ödülü</span>
+              <p class="font-bold text-sm">${state.loyalty.freeRewards} Adet Bedava Ekler / Kahve</p>
+            </div>
+            <button onclick="closeCouponsModal(); redeemOneGiftToCart();" class="px-3 py-1.5 rounded-xl bg-[#D4A359] text-[#23120B] text-xs font-extrabold">Kullan</button>
+          </div>
+        `;
+      }
+
+      html += coupons.map(c => `
+        <div class="bg-white p-3.5 rounded-2xl border border-[#D4A359]/35 flex items-center justify-between gap-2">
+          <div>
+            <p class="font-bold text-xs text-[#23120B]">${Core.escapeHTML(c.title[currentLang])}</p>
+            <p class="text-[11px] text-[#78665A] mt-0.5">${Core.escapeHTML(c.desc[currentLang])}</p>
+          </div>
+          <button onclick="copyCouponCode('${c.code}')" class="px-3 py-1.5 rounded-xl bg-[#FAF6F0] border border-[#D4A359] text-xs font-extrabold text-[#C86D11] shrink-0">
+            ${c.code}
+          </button>
+        </div>
+      `).join("");
+
+      container.innerHTML = html;
+      document.getElementById("coupons-modal").classList.remove("hidden");
+    }
+
+    function closeCouponsModal() {
+      document.getElementById("coupons-modal").classList.add("hidden");
+    }
+
+    async function copyCouponCode(code) {
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast("📋 Kupon kodu kopyalandı: " + code);
+      } catch (e) {
+        showToast("🎟️ Kupon Kodu: " + code);
+      }
+    }
+
+    function populateAccountFields() {
+      const prof = Core.loadCustomer();
+      document.getElementById("acc-name").value = prof.name || "";
+      document.getElementById("acc-contact").value = prof.contact || "";
+      document.getElementById("acc-address").value = prof.address || "";
+    }
+
+    function handleSaveAccount() {
+      const name = document.getElementById("acc-name").value;
+      const contact = document.getElementById("acc-contact").value;
+      const address = document.getElementById("acc-address").value;
+      Core.saveCustomer({ name, contact, address });
+      showToast("✅ Hesap ve adres bilgileriniz kaydedildi!");
+    }
+
+    // مزامنة تلقائية إذا تغيرت الحالة من الكاشير
+    window.addEventListener("storage", () => {
+      renderLoyalty();
+      renderOrders();
+    });
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      await Core.syncFromCloud();
+      setLang("tr");
+      populateAccountFields();
+    });
+  </script>
+</body>
+</html>
