@@ -391,10 +391,12 @@
       branchInfo: {
         name: "Eklercim Pasta & Cafe",
         branch: "Karabük 100. Yıl Şubesi",
+        address: "100. Yıl Mah. 1003. Cad. No:53 Karabük / Merkez",
+        phone: "0505 901 99 50",
         hours: "07:00 - 02:00",
         lat: 41.2136,
         lng: 32.6562,
-        googleMapsReviewUrl: "https://www.google.com/maps/search/?api=1&query=Eklercim+Karabuk+100+Yil",
+        googleMapsReviewUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJw_8G5SJVg0ARMAGy6DU5CnI",
         directDiscountRate: 0.15
       },
       coupons: [
@@ -414,84 +416,210 @@
       categories: [
         { id: "all", label: { tr: "Tümü", ar: "الكل", en: "All" }, icon: "✨" },
         { id: "ekler", label: { tr: "Ekler Çeşitleri", ar: "أنواع الإكلير", en: "Eclairs" }, icon: "🍫" },
-        { id: "sutlu", label: { tr: "Sütlü & Kaşık", ar: "حلويات الملعقة", en: "Milk Desserts" }, icon: "🍮" },
-        { id: "pasta", label: { tr: "Pasta & Cheesecake", ar: "كيك وتشيز كيك", en: "Cakes" }, icon: "🎂" },
-        { id: "kahvalti", label: { tr: "Kahvaltı & Börek", ar: "فطور ومعجنات", en: "Breakfast" }, icon: "🥐" },
+        { id: "sutlu", label: { tr: "Tatlı & Spoonfull", ar: "حلويات الملعقة", en: "Desserts" }, icon: "🍮" },
+        { id: "pasta", label: { tr: "Adet & Yaş Pastalar", ar: "الكيك وقوالب المناسبات", en: "Cakes" }, icon: "🎂" },
+        { id: "kahvalti", label: { tr: "Kahvaltılık & Börek", ar: "فطور ومعجنات", en: "Bakery" }, icon: "🥐" },
+        { id: "kiloluk", label: { tr: "Kurabiye & Tartolet", ar: "كوكيز وتارتوليت", en: "Cookies" }, icon: "🍪" },
         { id: "icecek", label: { tr: "Kahve & İçecek", ar: "قهوة ومشروبات", en: "Drinks" }, icon: "☕" }
       ],
       menuItems: [
         {
-          id: "ekler-klasik", category: "ekler", freshToday: true,
+          id: "ekler-siyah", category: "ekler", freshToday: true,
           image: "https://images.unsplash.com/photo-1612203985729-70726954388c?auto=format&fit=crop&w=500&q=80",
-          name: { tr: "Klasik Çikolatalı Ekler", ar: "إكلير الشوكولاتة الكلاسيكي", en: "Classic Chocolate Eclair" },
-          desc: { tr: "Günlük taze pastacı kreması ve Belçika sütlü çikolata sosu ile.", ar: "كريمة باتيسيري طازجة يومياً مغطاة بالشوكولاتة البلجيكية.", en: "Daily fresh pastry cream glazed with Belgian milk chocolate." },
+          name: { tr: "Siyah Kremalı Çikolatalı Ekler", ar: "إكلير الشوكولاتة الكلاسيكي", en: "Classic Dark Chocolate Eclair" },
+          desc: { tr: "Günlük taze pastacı kreması ve yoğun Belçika çikolata sosu ile.", ar: "كريمة باتيسيري طازجة يومياً مغطاة بالشوكولاتة البلجيكية.", en: "Daily fresh pastry cream glazed with rich Belgian chocolate." },
           variants: [
-            { label: { tr: "250 gr (4-5 Adet)", ar: "250 غرام (4-5 قطع)", en: "250g (4-5 pcs)" }, price: 145 },
-            { label: { tr: "500 gr (8-10 Adet)", ar: "500 غرام (8-10 قطع)", en: "500g (8-10 pcs)" }, price: 275 },
-            { label: { tr: "1 Kg Kutu (18-20 Adet)", ar: "علبة 1 كيلو (18-20 قطعة)", en: "1 Kg Box (18-20 pcs)" }, price: 520 }
+            { label: { tr: "1 Adet", ar: "1 قطعة", en: "1 Piece" }, price: 25 },
+            { label: { tr: "Büyük Boy (Adet)", ar: "حجم كبير (قطعة)", en: "Large (1 Pc)" }, price: 60 },
+            { label: { tr: "500 gr Kutu", ar: "علبة 500 غرام", en: "500g Box" }, price: 300 }
+          ]
+        },
+        {
+          id: "ekler-beyaz", category: "ekler", freshToday: true,
+          image: "https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Beyaz Kremalı Ekler", ar: "إكلير الكريمة البيضاء", en: "White Cream Eclair" },
+          desc: { tr: "İpeksi beyaz vanilya kreması ve beyaz çikolata kaplamalı özel ekler.", ar: "محشو بكريمة الفانيليا البيضاء الناعمة ومغطى بالشوكولاتة البيضاء.", en: "Silky white vanilla pastry cream coated in white chocolate." },
+          variants: [
+            { label: { tr: "1 Adet", ar: "1 قطعة", en: "1 Piece" }, price: 26 },
+            { label: { tr: "Büyük Boy (Adet)", ar: "حجم كبير (قطعة)", en: "Large (1 Pc)" }, price: 60 },
+            { label: { tr: "500 gr Kutu", ar: "علبة 500 غرام", en: "500g Box" }, price: 340 }
           ]
         },
         {
           id: "ekler-antep", category: "ekler", freshToday: true,
           image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=80",
-          name: { tr: "Antep Fıstıklı Özel Ekler", ar: "إكلير الفستق الحلبي الفاخر", en: "Pistachio Signature Eclair" },
+          name: { tr: "Antep Fıstıklı Ekler", ar: "إكلير الفستق الحلبي الفاخر", en: "Antep Pistachio Eclair" },
           desc: { tr: "Boz Antep fıstığı kreması ve kavrulmuş fıstık parçacıklarıyla.", ar: "محشو بكريمة الفستق الحلبي الفاخر ومزين بالفستق المحمص.", en: "Filled with rich Antep pistachio cream and roasted pistachio." },
           variants: [
-            { label: { tr: "250 gr", ar: "250 غرام", en: "250g" }, price: 175 },
-            { label: { tr: "500 gr", ar: "500 غرام", en: "500g" }, price: 330 },
-            { label: { tr: "1 Kg Kutu", ar: "علبة 1 كيلو", en: "1 Kg Box" }, price: 630 }
+            { label: { tr: "1 Adet", ar: "1 قطعة", en: "1 Piece" }, price: 26 },
+            { label: { tr: "500 gr Kutu", ar: "علبة 500 غرام", en: "500g Box" }, price: 385 }
           ]
         },
         {
           id: "ekler-lotus", category: "ekler", freshToday: true,
           image: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=500&q=80",
-          name: { tr: "Lotus Biscoff & Karamel Ekler", ar: "إكلير لوتس وكراميل", en: "Lotus Biscoff & Caramel Eclair" },
+          name: { tr: "Lotuslu Ekler", ar: "إكلير بسكويت اللوتس", en: "Lotus Biscoff Eclair" },
           desc: { tr: "Karamelize Lotus bisküvi kreması ve çıtır bisküvi kırıntıları.", ar: "كريمة بسكويت اللوتس المكرملة مع قطع البسكويت المقرمشة.", en: "Caramelized Lotus Biscoff cream with crunchy biscuit crumble." },
           variants: [
-            { label: { tr: "250 gr", ar: "250 غرام", en: "250g" }, price: 165 },
-            { label: { tr: "500 gr", ar: "500 غرام", en: "500g" }, price: 310 }
+            { label: { tr: "1 Adet", ar: "1 قطعة", en: "1 Piece" }, price: 26 },
+            { label: { tr: "500 gr Kutu", ar: "علبة 500 غرام", en: "500g Box" }, price: 385 }
           ]
         },
         {
-          id: "magnolia-cilek", category: "sutlu", freshToday: true,
-          image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=80",
-          name: { tr: "Çilekli Magnolia", ar: "ماغنوليا الفراولة الطازجة", en: "Fresh Strawberry Magnolia" },
-          desc: { tr: "Özel ipeksi krema, taze dağ çilekleri ve yulaflı bisküvi katmanları.", ar: "كريمة حريرية خاصة مع شرائح الفراولة الطازجة وبسكويت الشوفان.", en: "Silky pastry cream layered with fresh strawberries and biscuit crumbs." },
-          variants: [{ label: { tr: "Tek Porsiyon Kase", ar: "كوب فردي", en: "Single Cup" }, price: 135 }]
+          id: "ekler-karisik", category: "ekler", freshToday: true,
+          image: "https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Karışık Gurme Ekler Kutusu (16 Çeşit)", ar: "علبة إكلير مشكلة (جميع النكهات)", en: "Assorted Gourmet Eclair Box" },
+          desc: { tr: "Çikolata, Fıstık, Lotus, Çilek, Frambuaz, Karamel, Fındık, İncir, Limon ve Portakal seçkisi.", ar: "تشكيلة فاخرة من الشوكولاتة، الفستق، اللوتس، الفراولة، التوت، الكراميل والبندق.", en: "Chef's selection of Chocolate, Pistachio, Lotus, Strawberry, Raspberry & Caramel." },
+          variants: [
+            { label: { tr: "500 gr Karışık", ar: "500 غرام مشكل", en: "500g Assorted" }, price: 385 },
+            { label: { tr: "1 Kg Karışık Kutu", ar: "علبة 1 كيلو مشكل", en: "1 Kg Assorted Box" }, price: 740 }
+          ]
         },
         {
-          id: "san-sebastian", category: "pasta", freshToday: true,
+          id: "ekler-cilek-frambuaz", category: "ekler", freshToday: true,
+          image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Çilekli & Frambuazlı Ekler", ar: "إكلير الفراولة والتوت البري", en: "Strawberry & Raspberry Eclair" },
+          desc: { tr: "Taze orman meyveleri, çilek ve frambuaz dolgulu ferahlatıcı ekler.", ar: "إكلير منعش محشو بكريمة الفراولة والتوت البري الطازج.", en: "Refreshing eclair filled with fresh strawberry and raspberry cream." },
+          variants: [
+            { label: { tr: "1 Adet (Çilekli)", ar: "1 قطعة (فراولة)", en: "1 Pc (Strawberry)" }, price: 26 },
+            { label: { tr: "1 Adet (Frambuazlı)", ar: "1 قطعة (توت)", en: "1 Pc (Raspberry)" }, price: 26 },
+            { label: { tr: "500 gr Karışık Meyveli", ar: "500 غرام فواكه مشكلة", en: "500g Mixed Berry" }, price: 385 }
+          ]
+        },
+        {
+          id: "ekler-karamel-findik", category: "ekler", freshToday: true,
+          image: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Karamelli / Fındıklı / İncirli Ekler", ar: "إكلير الكراميل / البندق / التين", en: "Caramel / Hazelnut / Fig Eclair" },
+          desc: { tr: "Karamel soslu, kavrulmuş fındıklı, damla çikolatalı, limonlu veya portakallı seçenekler.", ar: "خيارات متعددة بالكراميل، البندق المحمص، التين، الليمون أو البرتقال.", en: "Choice of Caramel, Roasted Hazelnut, Fig, Lemon, or Orange cream." },
+          variants: [
+            { label: { tr: "1 Adet (Karamel / Fındık)", ar: "1 قطعة (كراميل/بندق)", en: "1 Pc (Caramel/Hazelnut)" }, price: 26 },
+            { label: { tr: "1 Adet (İncir / Limon / Portakal)", ar: "1 قطعة (تين/ليمون/برتقال)", en: "1 Pc (Fig/Lemon/Orange)" }, price: 26 },
+            { label: { tr: "500 gr Kutu", ar: "علبة 500 غرام", en: "500g Box" }, price: 385 }
+          ]
+        },
+        {
+          id: "donut-ozel", category: "ekler", freshToday: true,
+          image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Siyah & Beyaz Kremalı Donut", ar: "دونات بالشوكولاتة الداكنة والبيضاء", en: "Dark & White Glazed Donut" },
+          desc: { tr: "Yumuşacık hamuru ve bol çikolata kaplamasıyla taze günlük donut.", ar: "دونات طري وطازج مغطى بالشوكولاتة البلجيكية الفاخرة.", en: "Soft daily baked donut glazed with dark or white chocolate." },
+          variants: [
+            { label: { tr: "Siyah Kremalı Donut", ar: "دونات شوكولاتة داكنة", en: "Dark Chocolate Donut" }, price: 60 },
+            { label: { tr: "Beyaz Kremalı Donut", ar: "دونات كريمة بيضاء", en: "White Cream Donut" }, price: 60 }
+          ]
+        },
+        {
+          id: "spoonfull-ozel", category: "sutlu", freshToday: true,
+          image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Spoonfull & Lotuslu Spoonfull", ar: "سبون فول كلاسيك وسبون فول لوتس", en: "Classic & Lotus Spoonfull" },
+          desc: { tr: "Özel kek parçaları, ipeksi pastacı kreması ve Belçika çikolata/Lotus sosu.", ar: "طبقات الكيك الطري مع الكريمة الخاصة وصوص الشوكولاتة البلجيكية أو اللوتس.", en: "Soft cake bites layered with silky pastry cream and Belgian chocolate or Lotus." },
+          variants: [
+            { label: { tr: "Klasik Spoonfull", ar: "سبون فول كلاسيك", en: "Classic Spoonfull" }, price: 215 },
+            { label: { tr: "Lotuslu Spoonfull", ar: "سبون فول لوتس", en: "Lotus Spoonfull" }, price: 215 }
+          ]
+        },
+        {
+          id: "supangle-tiramisu", category: "sutlu", freshToday: true,
+          image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Supangle / Tiramisu / Karamelli Trileçe", ar: "سوبانغلي / تيراميسو / تريليتشا كراميل", en: "Supangle / Tiramisu / Caramel Trileçe" },
+          desc: { tr: "Günlük taze hazırlanan sütlü ve çikolatalı klasik tatlı seçenekleri.", ar: "خيارات الحلويات الكلاسيكية الطازجة يومياً: سوبانغلي، تيراميسو، أو تريليتشا.", en: "Freshly prepared daily classics: Supangle, Tiramisu, or Caramel Trileçe." },
+          variants: [
+            { label: { tr: "Supangle (1 Kişilik)", ar: "سوبانغلي", en: "Supangle" }, price: 140 },
+            { label: { tr: "Karamelli Trileçe (Dilim)", ar: "تريليتشا بالكراميل", en: "Caramel Trileçe" }, price: 140 },
+            { label: { tr: "Tiramisu (Dilim)", ar: "تيراميسو", en: "Tiramisu" }, price: 155 }
+          ]
+        },
+        {
+          id: "islak-kek-mozaik", category: "sutlu", freshToday: true,
+          image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Bol Soslu Islak Kek & Mozaik Pasta", ar: "كيك الشوكولاتة الرطب وموزاييك كيك", en: "Chocolate Wet Cake & Mosaic Cake" },
+          desc: { tr: "Yoğun kakaolu ıslak kek veya bisküvili klasik mozaik pasta dilimi.", ar: "قطعة كيك غنية بصوص الشوكولاتة الساخن أو كيك الموزاييك الكلاسيكي.", en: "Rich cocoa wet cake slice or classic chocolate biscuit mosaic cake." },
+          variants: [
+            { label: { tr: "Islak Kek (Dilim)", ar: "كيك رطب بالشوكولاتة", en: "Wet Cake Slice" }, price: 140 },
+            { label: { tr: "Mozaik Pasta (Dilim)", ar: "موزاييك كيك", en: "Mosaic Cake Slice" }, price: 145 }
+          ]
+        },
+        {
+          id: "bomba-toplar", category: "sutlu", freshToday: true,
+          image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Bomba Kurabiye / Meyve & Kestane Topu", ar: "كوكيز بومبا / كرات الفواكه والكستناء", en: "Bomba Cookie / Fruit & Chestnut Truffles" },
+          desc: { tr: "İçi akışkan çikolatalı İzmir bomba veya tek lokmalık meyve/kestane topları.", ar: "كوكيز محشو بالشوكولاتة السائلة أو كرات الكستناء والفواكه اللذيذة.", en: "Molten chocolate-filled Bomba cookie or bite-sized fruit/chestnut truffles." },
+          variants: [
+            { label: { tr: "Bomba Kurabiye (Adet)", ar: "كوكيز بومبا (قطعة)", en: "Bomba Cookie (1 Pc)" }, price: 68 },
+            { label: { tr: "Meyve Topu (Adet)", ar: "كرة فواكه (قطعة)", en: "Fruit Truffle (1 Pc)" }, price: 34 },
+            { label: { tr: "Kestane Topu (Adet)", ar: "كرة كستناء (قطعة)", en: "Chestnut Truffle (1 Pc)" }, price: 34 }
+          ]
+        },
+        {
+          id: "adet-pasta-malaga", category: "pasta", freshToday: true,
           image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=500&q=80",
-          name: { tr: "San Sebastian Cheesecake", ar: "تشيز كيك سان سيباستيان", en: "San Sebastian Cheesecake" },
-          desc: { tr: "Akışkan iç dokusu ve yanında sıcak Belçika çikolata sosu ile servis edilir.", ar: "قوام كريمي ذائب يُقدم مع صوص الشوكولاتة البلجيكية الساخنة.", en: "Creamy burnt Basque cheesecake served with warm Belgian chocolate." },
-          variants: [{ label: { tr: "1 Dilim (Çikolata Soslu)", ar: "قطعة واحدة مع صوص", en: "1 Slice w/ Chocolate" }, price: 165 }]
+          name: { tr: "Malaga Pasta & Tek Kişilik Adet Pastalar", ar: "كيك مالاغا وقوالب كيك فردية", en: "Malaga & Individual Mini Cakes" },
+          desc: { tr: "Bütün muzlu Malaga, Fıstıklı Çikolatalı, Çilekli, Frambuazlı ve Rulo Pasta çeşitleri.", ar: "كيك مالاغا بالموز الكامل، أو كيك فردي بالفستق، الفراولة، التوت والشوكولاتة.", en: "Whole banana Malaga cake or individual Pistachio, Strawberry, Raspberry & Chocolate cakes." },
+          variants: [
+            { label: { tr: "Malaga Pasta (1 Kişilik)", ar: "كيك مالاغا", en: "Malaga Cake" }, price: 215 },
+            { label: { tr: "Fıstıklı Çikolatalı Adet", ar: "كيك فردي فستق وشوكولاتة", en: "Pistachio Choc Mini" }, price: 215 },
+            { label: { tr: "Çilekli / Frambuazlı Adet", ar: "كيك فردي فراولة / توت", en: "Strawberry/Raspberry Mini" }, price: 215 },
+            { label: { tr: "Rulo Pasta (500 gr)", ar: "سويسرول (500 غرام)", en: "Swiss Roll (500g)" }, price: 385 }
+          ]
         },
         {
           id: "dogum-gunu-pasta", category: "pasta", freshToday: true, isCustomCake: true,
           image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80",
-          name: { tr: "Özel Doğum Günü Pastası (Yazılı)", ar: "قالب كيك أعياد الميلاد (مع كتابة)", en: "Custom Birthday Cake (Personalized)" },
-          desc: { tr: "Üzerine ücretsiz isim/not yazılır, mum ve maytap hediyeli teslim edilir.", ar: "كتابة عبارة تهنئة مجاناً على الكيك مع شموع هدية.", en: "Free custom message written on cake + complimentary candles." },
+          name: { tr: "Doğum Günü & Kutlama Pastası (Ücretsiz Yazılı)", ar: "قالب كيك أعياد الميلاد والمناسبات (مع كتابة)", en: "Celebration & Birthday Cake (Free Message)" },
+          desc: { tr: "Çikolatalı, Fıstıklı, Çilekli veya Meyveli; üzerine ücretsiz yazı, mum ve maytap hediyeli!", ar: "بالشوكولاتة، الفستق، الفراولة أو الفواكه مع كتابة عبارة مجاناً وشموع هدية.", en: "Chocolate, Pistachio, Strawberry or Mixed Fruit with free custom note & candles!" },
           variants: [
-            { label: { tr: "No:0 (4-6 Kişilik)", ar: "حجم وسط (4-6 أشخاص)", en: "Medium (4-6 Pax)" }, price: 460 },
-            { label: { tr: "No:1 (8-10 Kişilik)", ar: "حجم كبير (8-10 أشخاص)", en: "Large (8-10 Pax)" }, price: 620 }
+            { label: { tr: "4 Kişilik Yaş Pasta", ar: "قالب 4 أشخاص", en: "4-Person Cake" }, price: 470 },
+            { label: { tr: "6 Kişilik Yaş Pasta", ar: "قالب 6 أشخاص", en: "6-Person Cake" }, price: 555 },
+            { label: { tr: "8 Kişilik Yaş Pasta", ar: "قالب 8 أشخاص", en: "8-Person Cake" }, price: 640 }
           ]
         },
         {
-          id: "su-boregi", category: "kahvalti", freshToday: true,
+          id: "acma-pogaca", category: "kahvalti", freshToday: true,
           image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80",
-          name: { tr: "Sıcak Peynirli Su Böreği", ar: "بوراك تركي ساخن بالجبن", en: "Warm Cheese Su Böreği" },
-          desc: { tr: "Sabah 07:00'den itibaren fırından taze çıkan tereyağlı su böreği.", ar: "يُخبز طازجاً بالزبدة الطبيعية ابتداءً من الساعة 07:00 صباحاً.", en: "Freshly baked every morning from 07:00 with butter and white cheese." },
+          name: { tr: "Sıcak Açma & Poğaça Çeşitleri", ar: "فطائر أتشما وبوغاتشا طازجة من الفرن", en: "Warm Turkish Açma & Poğaça" },
+          desc: { tr: "Sabah 07:00'den itibaren sıcacık: Sade, Peynirli, Zeytinli, Kıymalı, Sosisli ve Çikolatalı.", ar: "مخبوزات صباحية ساخنة من الساعة 07:00: سادة، بالجبن، بالزيتون، باللحم أو الشوكولاتة.", en: "Fresh out of the oven from 07:00: Plain, Cheese, Olive, Minced Meat, Sausage & Chocolate." },
           variants: [
-            { label: { tr: "1 Porsiyon", ar: "1 صحن", en: "1 Portion" }, price: 115 },
-            { label: { tr: "500 gr", ar: "500 غرام", en: "500g" }, price: 210 }
+            { label: { tr: "Poğaça (Peynirli/Kıymalı/Zeytinli)", ar: "بوغاتشا (جبن/لحم/زيتون)", en: "Poğaça (Cheese/Meat/Olive)" }, price: 22 },
+            { label: { tr: "Sade Açma", ar: "أتشما سادة", en: "Plain Açma" }, price: 24 },
+            { label: { tr: "Dolgulu Açma (Peynir/Çikolata/Sosis)", ar: "أتشما محشوة (جبن/شوكولاتة)", en: "Filled Açma" }, price: 24 }
           ]
+        },
+        {
+          id: "ozel-simit-pizza", category: "kahvalti", freshToday: true,
+          image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Kaşarlı / Çikolatalı Simit & Mini Pizza", ar: "سميت محشو وميني بيتزا ساخنة", en: "Stuffed Simit & Mini Pizza" },
+          desc: { tr: "Kaşarlı, Sucuklu, Sosisli veya Çikolatalı sıcak simit çeşitleri ve bol malzemeli Mini Pizza.", ar: "سميت تركي محشو بالقشقوان أو السجق أو الشوكولاتة، وميني بيتزا طازجة.", en: "Warm Simit stuffed with Kashar cheese, Sucuk, or Chocolate, plus fresh Mini Pizza." },
+          variants: [
+            { label: { tr: "Kaşarlı / Sucuklu / Çikolatalı Simit", ar: "سميت محشو (جبن/سجق/شوكولاتة)", en: "Stuffed Simit" }, price: 43 },
+            { label: { tr: "Mini Pizza (Adet)", ar: "ميني بيتزا (قطعة)", en: "Mini Pizza (1 Pc)" }, price: 51 }
+          ]
+        },
+        {
+          id: "kurabiye-tartolet", category: "kiloluk", freshToday: true,
+          image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Tatlı / Tuzlu Kurabiye & Tartolet Kutuları", ar: "علب بيتي فور وكوكيز وتارتوليت (500 غرام)", en: "Sweet/Savory Cookies & Tartolet Boxes" },
+          desc: { tr: "500 gr özel kutuda: Tatlı Kurabiye, Tuzlu Kurabiye, Çilekli/Muzlu Tartolet ve Cevizli Baklava.", ar: "علب 500 غرام طازجة: بيتي فور حلو أو مالح، تارتوليت الفراولة والموز، وبقلاوة بالجوز.", en: "500g gift boxes: Sweet or Savory Cookies, Strawberry/Banana Tartolets, and Walnut Baklava." },
+          variants: [
+            { label: { tr: "Çilekli Tartolet (500 gr)", ar: "تارتوليت فراولة (500 غرام)", en: "Strawberry Tartolet (500g)" }, price: 215 },
+            { label: { tr: "Tatlı / Tuzlu / Karışık Kurabiye (500 gr)", ar: "كوكيز مشكل حلو ومالح (500 غرام)", en: "Assorted Cookies (500g)" }, price: 300 },
+            { label: { tr: "Cevizli Baklava (500 gr)", ar: "بقلاوة بالجوز (500 غرام)", en: "Walnut Baklava (500g)" }, price: 385 }
+          ]
+        },
+        {
+          id: "ice-latte", category: "icecek", freshToday: false,
+          image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=500&q=80",
+          name: { tr: "Ice Caramel Latte / Sıcak Latte", ar: "آيس كراميل لاتيه / لاتيه ساخن", en: "Iced Caramel Latte / Hot Latte" },
+          desc: { tr: "%100 Arabica çekirdeklerinden taze çekilmiş espresso ve kadifemsi süt kreması.", ar: "إسبريسو محضر طازجاً من حبوب أرابيكا 100% مع الحليب الكريمي.", en: "Freshly pulled 100% Arabica espresso with velvety milk." },
+          variants: [{ label: { tr: "Büyük Boy (Large)", ar: "حجم كبير", en: "Large" }, price: 95 }]
         },
         {
           id: "turk-kahvesi", category: "icecek", freshToday: false,
           image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=500&q=80",
-          name: { tr: "Közde Türk Kahvesi (Ekler İkramlı)", ar: "قهوة تركية على الجمر (مع قطعة إكلير)", en: "Turkish Coffee (w/ Mini Eclair)" },
-          desc: { tr: "Yanında 1 adet mini klasik ekler ikramı ile servis edilir.", ar: "تُقدم مع قطعة ميني إكلير ضيافة مجانية.", en: "Served with 1 complimentary mini classic eclair." },
-          variants: [{ label: { tr: "Tek Fincan", ar: "فنجان واحد", en: "Single Cup" }, price: 75 }]
+          name: { tr: "Közde Türk Kahvesi & Çay", ar: "قهوة تركية على الجمر وشاي", en: "Turkish Coffee & Tea" },
+          desc: { tr: "Tatlılarınızın yanında taze demlenmiş çay veya közde Türk kahvesi.", ar: "قهوة تركية تقليدية أو شاي تركي طازج بجانب الحلويات.", en: "Traditional Turkish coffee or freshly brewed tea alongside your dessert." },
+          variants: [
+            { label: { tr: "Türk Kahvesi", ar: "قهوة تركية", en: "Turkish Coffee" }, price: 75 },
+            { label: { tr: "Fincan Çay", ar: "كوب شاي", en: "Cup of Tea" }, price: 30 }
+          ]
         }
       ],
       i18n: {
